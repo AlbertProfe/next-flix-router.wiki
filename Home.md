@@ -1,0 +1,141 @@
+# Project Overview
+
+- Create a **NextJS** project latest
+- Connect server **NextJS** to mongoDB
+- client/server side rendering and data fetching with **server actions**
+
+# Tech stack
+
+- MongoDB Atlas ([sign up](https://www.mongodb.com/cloud/atlas/signup)).
+- A Vercel account ([sign up](https://vercel.com/)).
+- NodeJS 18+ (npm and npx)
+- NexJS 14 (App Router)
+- [Sample Mflix Dataset](https://www.mongodb.com/docs/atlas/sample-data/sample-mflix/)
+- <mark>`app router`</mark> routing (not pages)
+
+![342035153-41b69a8a-8ba8-4aee-a2fb-696410772a92](https://github.com/AlbertProfe/next-flix-router/assets/20115148/ba6f8588-7be9-443a-84cd-4961ed49ebe2)
+
+
+```
+ "dependencies": {
+        "mongodb": "^6.7.0",
+        "next": "14.2.4",
+        "react": "^18",
+        "react-dom": "^18"
+      },
+```
+**References**
+
+NextJS:
+
+- [NextJS docs](https://nextjs.org/docs)
+- [Start building with Next.js](https://nextjs.org/learn)
+
+# Tree-folder
+
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/4814a27e-e472-4a60-b722-a65a441305cd)
+
+
+# NextJS Router
+
+Server Actions are **asynchronous functions** that are executed on the server. They can be used in Server and Client Components to handle form submissions and data mutations in Next.js applications.
+
+## Overview
+
+[Data Fetching: Server Actions and Mutations | Next.js](https://nextjs.org/docs/app/building-your-application/data-fetching/server-actions-and-mutations)
+
+## Architecture
+
+Inside the `app/` folder is where you get access to all the new features of Next.js 13 .
+
+```jsx
+app/
+├─ layout.js
+├─ page.js
+├─ error.js
+├─ loading.js
+├─ products/
+│  ├─ page.js
+│  ├─ loading.js
+node_modules/
+pages/
+├─ api/
+├─ app.js
+public/
+```
+
+## Component-driven development
+
+So you will mix and match server with client components in your application. Server components are the default and thus should be used whenever possible. This encourages [component-driven development](https://www.componentdriven.org/).
+
+![342035854-3ff5d62a-109e-4c2f-8786-224a54cff659](https://github.com/AlbertProfe/next-flix-router/assets/20115148/f2e31a83-3c58-4715-8792-ff27c4518c61)
+
+
+Ensuring that you separate logic that requires the client and the logic that can be executed on the server.
+
+> [!NOTE]
+> A Server Action can be defined with the React [`use server``](https://react.dev/reference/react/use-server) directive.
+> You can place the directive:
+> 
+> - at the top of an `async` function to mark the function as a Server Action,
+> - or at the top of a separate file to mark all exports of that file as Server Actions.
+
+# Code
+
+## Create project
+
+1. Set up the Next.js project:
+
+`npx create-next-app@latest next-flix-router
+`
+
+Choose the following options:
+
+- TypeScript: Yes  
+- ESLint: Yes  
+- Tailwind CSS: Yes  
+- `src/` directory: Yes  
+- App Router: Yes  
+- Import alias: Yes
+  
+
+2. Install dependencies:
+
+`cd next-flix-router`
+`npm install mongodb`
+
+
+![342287047-e5529420-04a3-49fd-b677-e36d2367fb30](https://github.com/AlbertProfe/next-flix-router/assets/20115148/f85e6b15-722b-4bdb-a57f-9adbfa26547c)
+
+
+
+```
+✔ Would you like to use TypeScript? … No / Yes
+✔ Would you like to use ESLint? … No / Yes
+✔ Would you like to use Tailwind CSS? … No / Yes
+✔ Would you like to use `src/` directory? … No / Yes
+✔ Would you like to use App Router? (recommended) … No / Yes
+✔ Would you like to customize the default import alias (@/*)? … No / Yes
+✔ What import alias would you like configured? … @/*
+
+```
+
+
+| Question                                                                                  | Explanation                                                      |
+|-------------------------------------------------------------------------------------------|------------------------------------------------------------------|
+| Would you like to use TypeScript? … No / Yes                                              | TypeScript adds type safety and improves code quality.           |
+| Would you like to use ESLint? … No / Yes                                                | ESLint enforces coding standards, ensuring cleaner code.         |
+| Would you like to use Tailwind CSS? … No / Yes                                          | Tailwind CSS simplifies styling with utility-first classes.      |
+| Would you like to use `src/` directory? … No / Yes                                      | Organizes source files for better project structure.             |
+| Would you like to use App Router? (recommended) … No / Yes                              | App Router enhances routing with additional features.            |
+| Would you like to customize the default import alias (@/*)? … No / Yes                  | Custom import aliases simplify module imports.                   |
+| What import alias would you like configured? … @/*                                      | Alias "@" points to root, making imports shorter and clearer.    |
+
+
+
+# Output
+
+
+![342035064-d4999467-6800-41f7-9418-0a3a419a053c](https://github.com/AlbertProfe/next-flix-router/assets/20115148/c14e62dc-b1d0-43fe-9a02-03742481b12f)
+
+
