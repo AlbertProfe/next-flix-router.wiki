@@ -135,7 +135,24 @@ Choose the following options:
 
 # Output
 
+## Create project
 
 ![342035064-d4999467-6800-41f7-9418-0a3a419a053c](https://github.com/AlbertProfe/next-flix-router/assets/20115148/c14e62dc-b1d0-43fe-9a02-03742481b12f)
+
+## v0.1
+
+**home**
+
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/9f593cce-9b4a-4a83-9f8a-43bdf602323c)
+
+
+**movies**
+
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/185c8210-a4e3-4e95-823a-582007e1cb88)
+
+**Add movie**
+
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/7141c757-71d3-446d-8f79-adde362b8cad)
+
 
 
