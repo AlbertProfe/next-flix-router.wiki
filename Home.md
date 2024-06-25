@@ -117,6 +117,27 @@ The React components defined in special files of a route segment are rendered in
 - `not-found.js` (React error boundary)
 - `page.js` or nested `layout.js`
 
+# MockUp
+
+**Home Page Mockup**
+
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/47cc5205-c053-4d4e-aaba-5971a94a7a97)
+
+**Movies Page Mockup**
+
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/aa827ade-57d0-416a-94f2-8b0d4e4a9187)
+
+**Add Movie Page Mockup**
+
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/9f74070d-4561-4e1b-bb8c-217e3534de9e)
+
+**Movie Detail Page Mockup (when clicking on a movie)**
+
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/9673d878-0436-473b-afa2-3eba42ffd503)
+
+
+
+
 # Code
 
 ## Create project
