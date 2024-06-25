@@ -111,7 +111,7 @@ Next.js provides a set of special files to create UI with specific behavior in n
 The React components defined in special files of a route segment are rendered in a specific hierarchy:
 
 - `layout.js`
-- `templat`.js`
+- `template.js`
 - `error.js` (React error boundary)
 - `loading.js` (React suspense boundary)
 - `not-found.js` (React error boundary)
