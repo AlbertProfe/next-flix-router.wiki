@@ -80,6 +80,43 @@ Ensuring that you separate logic that requires the client and the logic that can
 > - at the top of an `async` function to mark the function as a Server Action,
 > - or at the top of a separate file to mark all exports of that file as Server Actions.
 
+## Pages and Layout
+
+- [Pages and Layouts](https://nextjs.org/docs/app/building-your-application/routing/pages-and-layouts)
+- [Routing Fundamentals](https://nextjs.org/docs/app/building-your-application/routing)
+
+The skeleton of every application is routing.
+
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/3535b54d-197c-4781-876a-542e1b205587)
+
+- **Tree**: A convention for visualizing a hierarchical structure. For example, a component tree with parent and children components, a folder structure, etc.
+- **Subtree**: Part of a tree, starting at a new root (first) and ending at the leaves (last).
+- **Root**: The first node in a tree or subtree, such as a root layout.
+- **Leaf**: Nodes in a subtree with no children, such as the last segment in a URL path.
+- **URL Segment**: Part of the URL path delimited by slashes.
+- **URL Path**: Part of the URL that comes after the domain (composed of segments).
+
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/6c413c69-e49f-425f-8a5a-61597b98dee7)
+
+Each folder in a route represents a route segment. Each route segment is mapped to a corresponding segment in a URL path
+
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/1f119b3b-347f-4b60-a5e9-2a30ce3e80a1)
+
+## File Conventions
+
+Next.js provides a set of special files to create UI with specific behavior in nested routes:
+
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/609e94c9-cf9d-4ade-be6c-be41bff82bc9)
+
+The React components defined in special files of a route segment are rendered in a specific hierarchy:
+
+- `layout.js``
+- `templat`.js``
+- `error.js` (React error boundary)
+- `loading.js` (React suspense boundary)
+- `not-fo``und.js `(React error boundary)
+- page.js or nested layout.js
+
 # Code
 
 ## Create project
