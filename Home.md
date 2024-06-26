@@ -1098,3 +1098,7 @@ search by title
 
 ![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/cc9131f0-f73f-4f55-b640-a62d99db7899)
 
+
+## v0.5
+
+movie detail
