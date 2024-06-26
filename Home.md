@@ -35,7 +35,8 @@ NextJS:
 
 ![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/4814a27e-e472-4a60-b722-a65a441305cd)
 
-![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/fd83c30a-c05c-4b00-92de-49e9cc9dff93)
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/86a35999-dd5d-4519-b23c-90915ad434b9)
+
 
 1. Root component: `page.tsx` (home)
 2. `layout.tsx`
