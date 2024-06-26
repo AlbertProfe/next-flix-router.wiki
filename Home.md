@@ -649,3 +649,4 @@ export default clientPromise;
 
 ## v0.2
 
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/97a01f2b-40c6-48c5-9a0e-541b48336610)
