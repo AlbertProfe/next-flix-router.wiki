@@ -945,3 +945,7 @@ search by title
 
 ![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/8450835a-864a-4789-847c-d2e98e0e57c6)
 
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/13d23b57-1c13-4ceb-a34c-164f22e37f07)
+
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/cc9131f0-f73f-4f55-b640-a62d99db7899)
+
