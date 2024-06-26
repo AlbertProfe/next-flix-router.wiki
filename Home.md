@@ -929,4 +929,7 @@ page 6
 
 ![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/11ddb12b-afe1-4eb4-a0e2-178174e1092e)
 
+group page 2, page 11
+
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/4b2a2b2b-1950-4658-a764-6856f6425cca)
 
