@@ -203,7 +203,7 @@ Choose the following options:
 
 ## Components
 
-**root**
+**scr/app/**
 
 <details>
     <summary>page.tsx</summary>
@@ -278,7 +278,7 @@ export default function RootLayout({
 ```
 </details>
 
-**movies**
+**scr/app/movies**
 
 <details>
     <summary>page.tsx</summary>
@@ -446,7 +446,7 @@ export default function MoviesList({
 ```
 </details>
 
-**add-movie**
+**scr/app/add-movie**
 
 <details>
     <summary>page.tsx</summary>
@@ -539,7 +539,7 @@ export default function AddMovie() {
 
 
 
-**actions**
+**scr/app/actions**
 
 <details>
     <summary>actions.ts</summary>
@@ -592,7 +592,7 @@ export async function getMovie(id: string) {
 ```
 </details>
 
-**lib**
+**scr/lib**
 
 <details>
     <summary>mongodb.ts</summary>
