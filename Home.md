@@ -652,36 +652,230 @@ export interface Movie {
 ```
 </details>
 
-**scr/lib**
+**scr/app/actions**
 
 <details>
-    <summary>mongodb.ts</summary>
+    <summary>actions.ts</summary>
 
 ```tsx
-import { MongoClient } from 'mongodb';
+'use server'
 
-const uri = process.env.MONGODB_URI as string;
-const options = {};
+import clientPromise from '@/lib/mongodb';
+import { ObjectId } from 'mongodb';
+import { Movie } from '../../types/Movie';
 
-let client;
-let clientPromise: Promise<MongoClient>;
+export async function getMovies(page: number, limit = 20): Promise<{ movies: Movie[], total: number }> {
+  const client = await clientPromise;
+  const db = client.db('sample_mflix');
+  
+  const skip = (page - 1) * limit;
+  const movies = await db.collection('movies')
+    .find({})
+    .project({
+      title: 1,
+      year: 1,
+      poster: 1,
+      plot: 1,
+      rated: 1,
+      runtime: 1
+    })
+    .skip(skip)
+    .limit(limit)
+    .toArray() as Movie[];
 
-if (!process.env.MONGODB_URI) {
-  throw new Error('Add Mongo URI to .env.local');
+  const total = await db.collection('movies').countDocuments();
+
+  return { movies, total };
+}
+```
+</details>
+
+**scr/app/movies**
+
+<details>
+    <summary>page.ts</summary>
+
+```tsx
+import { getMovies } from "../actions/actions";
+import Link from "next/link";
+import MoviesList from "./MoviesList";
+import { Movie } from "../../types/Movie";
+
+export default async function Movies({
+  searchParams,
+}: {
+  searchParams: { page?: string };
+}) {
+  const page = parseInt(searchParams.page || "1");
+  const { movies, total } = await getMovies(page);
+
+  return (
+    <div>
+      <h1 className="text-3xl font-bold mb-4">Movies</h1>
+      <MoviesList
+        initialMovies={movies as Movie[]}
+        initialTotal={total}
+        initialPage={page}
+      />
+    </div>
+  );
 }
 
-if (process.env.NODE_ENV === 'development') {
-  if (!global._mongoClientPromise) {
-    client = new MongoClient(uri, options);
-    global._mongoClientPromise = client.connect();
-  }
-  clientPromise = global._mongoClientPromise;
-} else {
-  client = new MongoClient(uri, options);
-  clientPromise = client.connect();
+```
+</details>
+
+<details>
+    <summary>MoviesList.tsx</summary>
+
+```tsx
+"use client";
+import { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
+import Image from "next/image";
+import NotFoundPortrait from "../../../public/notfound_portrait.jpg";
+import { getMovies } from "../actions/actions";
+import { Movie } from "../../types/Movie";
+
+interface MoviesListProps {
+  initialMovies: Movie[];
+  initialTotal: number;
+  initialPage: number;
 }
 
-export default clientPromise;
+export default function MoviesList({
+  initialMovies,
+  initialTotal,
+  initialPage,
+}: MoviesListProps) {
+  const [movies, setMovies] = useState<Movie[]>(initialMovies);
+  const [total, setTotal] = useState(initialTotal);
+  const [page, setPage] = useState(initialPage);
+  const router = useRouter();
+
+  const totalPages = Math.ceil(total / 20);
+  const pageGroup = Math.floor((page - 1) / 10);
+
+  useEffect(() => {
+    const fetchMovies = async () => {
+      const { movies: newMovies, total: newTotal } = await getMovies(page);
+      setMovies(newMovies);
+      setTotal(newTotal);
+    };
+
+    if (page !== initialPage) {
+      fetchMovies();
+    }
+  }, [page, initialPage]);
+
+  const handlePageChange = (newPage: number) => {
+    setPage(newPage);
+    router.push(`/movies?page=${newPage}`, { scroll: false });
+  };
+
+  const renderPageButtons = () => {
+    const start = pageGroup * 10 + 1;
+    const end = Math.min(start + 9, totalPages);
+
+    return Array.from({ length: end - start + 1 }, (_, i) => start + i).map(
+      (pageNum) => (
+        <button
+          key={pageNum}
+          onClick={() => handlePageChange(pageNum)}
+          className={`relative inline-flex items-center px-4 py-2 border border-gray-300 bg-white text-sm font-medium ${
+            page === pageNum
+              ? "text-indigo-600 bg-indigo-50"
+              : "text-gray-700 hover:bg-gray-50"
+          }`}
+        >
+          {pageNum}
+        </button>
+      )
+    );
+  };
+
+  return (
+    <div>
+      <div className="container p-4">
+        <div className="columns-3 m-8 gap-y-8">
+          {movies.map((movie: any) => (
+            <div
+              key={movie._id}
+              className="bg-white shadow-lg rounded-xl overflow-hidden mb-8"
+            >
+              <div className="relative h-96">
+                <Image
+                  src={movie.poster || NotFoundPortrait}
+                  alt={movie.title}
+                  layout="fill"
+                  objectFit="cover"
+                />
+                <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-4">
+                  <h2 className="text-xl font-bold text-white truncate">
+                    {movie.title}
+                  </h2>
+                  <p className="text-sm text-gray-300">{movie.year}</p>
+                </div>
+              </div>
+              <div className="p-4">
+                <p className="text-sm text-gray-600 mb-2 truncate">
+                  {movie.plot || "No plot available"}
+                </p>
+                <div className="flex justify-between items-center">
+                  <span className="text-sm font-semibold text-indigo-600">
+                    {movie.rated || "Not rated"}
+                  </span>
+                  <span className="text-sm text-gray-500">
+                    {movie.runtime || "Unknown"} min
+                  </span>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="mt-8 flex justify-center">
+        <nav
+          className="relative z-0 inline-flex rounded-md shadow-sm -space-x-px"
+          aria-label="Pagination"
+        >
+          <button
+            onClick={() => handlePageChange(Math.max(1, page - 1))}
+            disabled={page === 1}
+            className="relative inline-flex items-center px-2 py-2 rounded-l-md border border-gray-300 bg-white text-sm font-medium text-gray-500 hover:bg-gray-50"
+          >
+            Previous
+          </button>
+          {pageGroup > 0 && (
+            <button
+              onClick={() => handlePageChange(pageGroup * 10)}
+              className="relative inline-flex items-center px-4 py-2 border border-gray-300 bg-white text-sm font-medium text-gray-700 hover:bg-gray-50"
+            >
+              ...
+            </button>
+          )}
+          {renderPageButtons()}
+          {(pageGroup + 1) * 10 < totalPages && (
+            <button
+              onClick={() => handlePageChange((pageGroup + 1) * 10 + 1)}
+              className="relative inline-flex items-center px-4 py-2 border border-gray-300 bg-white text-sm font-medium text-gray-700 hover:bg-gray-50"
+            >
+              ...
+            </button>
+          )}
+          <button
+            onClick={() => handlePageChange(Math.min(totalPages, page + 1))}
+            disabled={page === totalPages}
+            className="relative inline-flex items-center px-2 py-2 rounded-r-md border border-gray-300 bg-white text-sm font-medium text-gray-500 hover:bg-gray-50"
+          >
+            Next
+          </button>
+        </nav>
+      </div>
+    </div>
+  );
+}
+
 ```
 </details>
 
