@@ -649,6 +649,11 @@ export default clientPromise;
 
 ![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/7141c757-71d3-446d-8f79-adde362b8cad)
 
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/8aaa73f3-6a94-405a-b1c4-5a9db90c081a)
+
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/e0937708-7559-4b50-9cb9-a26304af3133)
+
+
 
 ## v0.2
 
