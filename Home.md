@@ -201,10 +201,433 @@ Choose the following options:
 | What import alias would you like configured? … @/*                                      | Alias "@" points to root, making imports shorter and clearer.    |
 
 
+## Components
+
+**root**
+
+<details>
+    <summary>page.tsx</summary>
+
+```tsx
+export default function Home() {
+  return (
+    <div>
+      <h1 className="text-3xl font-bold mb-4">Welcome to MFlix</h1>
+      <p className="text-lg">
+        Browse our collection of movies or add new ones!
+      </p>
+    </div>
+  );
+}
+
+```
+</details>
+
+<details>
+    <summary>layout.tsx</summary>
+
+```tsx
+import "./globals.css";
+import type { Metadata } from "next";
+import { Inter } from "next/font/google";
+import Link from "next/link";
+
+const inter = Inter({ subsets: ["latin"] });
+
+export const metadata: Metadata = {
+  title: "MFlix",
+  description: "Movie database app",
+};
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <html lang="en">
+      <body className={inter.className}>
+        <div className="flex">
+          <nav className="w-64 min-h-screen bg-gray-800 text-white p-4">
+            <h1 className="text-2xl font-bold mb-4">MFlix</h1>
+            <ul>
+              <li className="mb-2">
+                <Link href="/" className="hover:text-gray-300">
+                  Home
+                </Link>
+              </li>
+              <li className="mb-2">
+                <Link href="/movies" className="hover:text-gray-300">
+                  Movies
+                </Link>
+              </li>
+              <li className="mb-2">
+                <Link href="/add-movie" className="hover:text-gray-300">
+                  Add Movie
+                </Link>
+              </li>
+            </ul>
+          </nav>
+          <main className="flex-1 p-8">{children}</main>
+        </div>
+      </body>
+    </html>
+  );
+}
+
+```
+</details>
+
+**movies**
+
+<details>
+    <summary>page.tsx</summary>
+
+```tsx
+import { getMovies } from "../actions/actions";
+import Link from "next/link";
+import MoviesList from "./MoviesList";
+
+export default async function Movies({
+  searchParams,
+}: {
+  searchParams: { page?: string };
+}) {
+  const page = parseInt(searchParams.page || "1");
+  const { movies, total } = await getMovies(page);
+
+  return (
+     <div>
+      <h1 className="text-3xl font-bold mb-4">Movies</h1>
+    <MoviesList
+      initialMovies={movies}
+      initialTotal={total}
+      initialPage={page}
+    />
+    </div>
+  );
+}
+
+
+```
+</details>
+
+<details>
+    <summary>MoviesList.tsx</summary>
+
+```tsx
+"use client";
+import { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
+import Image from "next/image";
+import NotFoundPortrait from "../../../public/notfound_portrait.jpg";
+
+export default function MoviesList({
+  initialMovies,
+  initialTotal,
+  initialPage,
+}) {
+  const [movies, setMovies] = useState(initialMovies);
+  const [total, setTotal] = useState(initialTotal);
+  const [page, setPage] = useState(initialPage);
+  const router = useRouter();
+
+  const totalPages = Math.ceil(total / 20);
+  const pageGroup = Math.floor((page - 1) / 10);
+
+  const handlePageChange = (newPage: number) => {
+    setPage(newPage);
+    router.push(`/movies?page=${newPage}`);
+  };
+
+  const renderPageButtons = () => {
+    const start = pageGroup * 10 + 1;
+    const end = Math.min(start + 9, totalPages);
+
+    return Array.from({ length: end - start + 1 }, (_, i) => start + i).map(
+      (pageNum) => (
+        <button
+          key={pageNum}
+          onClick={() => handlePageChange(pageNum)}
+          className={`relative inline-flex items-center px-4 py-2 border border-gray-300 bg-white text-sm font-medium ${
+            page === pageNum
+              ? "text-indigo-600 bg-indigo-50"
+              : "text-gray-700 hover:bg-gray-50"
+          }`}
+        >
+          {pageNum}
+        </button>
+      )
+    );
+  };
+
+  return (
+    <div>
+      <div className="container p-4">
+        <div className="columns-3 m-8 gap-y-8">
+          {movies.map((movie: any) => (
+            <div
+              key={movie._id}
+              className="bg-white shadow-lg rounded-xl overflow-hidden mb-8"
+            >
+              <div className="relative h-96">
+                <Image
+                  src={movie.poster || NotFoundPortrait}
+                  alt={movie.title}
+                  layout="fill"
+                  objectFit="cover"
+                />
+                <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-4">
+                  <h2 className="text-xl font-bold text-white truncate">
+                    {movie.title}
+                  </h2>
+                  <p className="text-sm text-gray-300">{movie.year}</p>
+                </div>
+              </div>
+              <div className="p-4">
+                <p className="text-sm text-gray-600 mb-2 truncate">
+                  {movie.plot || "No plot available"}
+                </p>
+                <div className="flex justify-between items-center">
+                  <span className="text-sm font-semibold text-indigo-600">
+                    {movie.rated || "Not rated"}
+                  </span>
+                  <span className="text-sm text-gray-500">
+                    {movie.runtime || "Unknown"} min
+                  </span>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div className="mt-8 flex justify-center">
+        <nav
+          className="relative z-0 inline-flex rounded-md shadow-sm -space-x-px"
+          aria-label="Pagination"
+        >
+          <button
+            onClick={() => handlePageChange(Math.max(1, page - 1))}
+            disabled={page === 1}
+            className="relative inline-flex items-center px-2 py-2 rounded-l-md border border-gray-300 bg-white text-sm font-medium text-gray-500 hover:bg-gray-50"
+          >
+            Previous
+          </button>
+          {pageGroup > 0 && (
+            <button
+              onClick={() => handlePageChange(pageGroup * 10)}
+              className="relative inline-flex items-center px-4 py-2 border border-gray-300 bg-white text-sm font-medium text-gray-700 hover:bg-gray-50"
+            >
+              ...
+            </button>
+          )}
+          {renderPageButtons()}
+          {(pageGroup + 1) * 10 < totalPages && (
+            <button
+              onClick={() => handlePageChange((pageGroup + 1) * 10 + 1)}
+              className="relative inline-flex items-center px-4 py-2 border border-gray-300 bg-white text-sm font-medium text-gray-700 hover:bg-gray-50"
+            >
+              ...
+            </button>
+          )}
+          <button
+            onClick={() => handlePageChange(Math.min(totalPages, page + 1))}
+            disabled={page === totalPages}
+            className="relative inline-flex items-center px-2 py-2 rounded-r-md border border-gray-300 bg-white text-sm font-medium text-gray-500 hover:bg-gray-50"
+          >
+            Next
+          </button>
+        </nav>
+      </div>
+    </div>
+  );
+}
+
+```
+</details>
+
+**add-movie**
+
+<details>
+    <summary>page.tsx</summary>
+
+```tsx
+"use client";
+
+import { useState } from "react";
+import { addMovie } from "../actions/actions";
+
+export default function AddMovie() {
+  const [title, setTitle] = useState("");
+  const [year, setYear] = useState("");
+  const [poster, setPoster] = useState("");
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    await addMovie({ title, year: parseInt(year), poster });
+    setTitle("");
+    setYear("");
+    setPoster("");
+    alert("Movie added successfully!");
+  };
+
+  return (
+    <div>
+      <h1 className="text-3xl font-bold mb-4">Add Movie</h1>
+      <form onSubmit={handleSubmit} className="max-w-md">
+        <div className="mb-4">
+          <label
+            htmlFor="title"
+            className="block text-gray-700 text-sm font-bold mb-2"
+          >
+            Title
+          </label>
+          <input
+            type="text"
+            id="title"
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+            className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+            required
+          />
+        </div>
+        <div className="mb-4">
+          <label
+            htmlFor="year"
+            className="block text-gray-700 text-sm font-bold mb-2"
+          >
+            Year
+          </label>
+          <input
+            type="number"
+            id="year"
+            value={year}
+            onChange={(e) => setYear(e.target.value)}
+            className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+            required
+          />
+        </div>
+        <div className="mb-4">
+          <label
+            htmlFor="poster"
+            className="block text-gray-700 text-sm font-bold mb-2"
+          >
+            Poster URL
+          </label>
+          <input
+            type="text"
+            id="poster"
+            value={poster}
+            onChange={(e) => setPoster(e.target.value)}
+            className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+          />
+        </div>
+        <button
+          type="submit"
+          className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
+        >
+          Add Movie
+        </button>
+      </form>
+    </div>
+  );
+}
+
+```
+</details>
+
+
+
+
+**actions**
+
+<details>
+    <summary>actions.ts</summary>
+
+```tsx
+'use server'
+
+import clientPromise from '@/lib/mongodb';
+import { ObjectId } from 'mongodb';
+
+export async function getMovies(page = 1, limit = 20) {
+  const client = await clientPromise;
+  const db = client.db('sample_mflix');
+  
+  const skip = (page - 1) * limit;
+  const movies = await db.collection('movies')
+    .find({})
+    .project({
+      title: 1,
+      year: 1,
+      poster: 1,
+      plot: 1,
+      rated: 1,
+      runtime: 1
+    })
+    .skip(skip)
+    .limit(limit)
+    .toArray();
+
+  const total = await db.collection('movies').countDocuments();
+
+  return { movies, total };
+}
+
+export async function addMovie(movieData: any) {
+  const client = await clientPromise;
+  const db = client.db('sample_mflix');
+  
+  const result = await db.collection('movies').insertOne(movieData);
+  return result;
+}
+
+export async function getMovie(id: string) {
+  const client = await clientPromise;
+  const db = client.db('sample_mflix');
+  
+  const movie = await db.collection('movies').findOne({ _id: new ObjectId(id) });
+  return movie;
+}
+```
+</details>
+
+**lib**
+
+<details>
+    <summary>mongodb.ts</summary>
+
+```tsx
+import { MongoClient } from 'mongodb';
+
+const uri = process.env.MONGODB_URI as string;
+const options = {};
+
+let client;
+let clientPromise: Promise<MongoClient>;
+
+if (!process.env.MONGODB_URI) {
+  throw new Error('Add Mongo URI to .env.local');
+}
+
+if (process.env.NODE_ENV === 'development') {
+  if (!global._mongoClientPromise) {
+    client = new MongoClient(uri, options);
+    global._mongoClientPromise = client.connect();
+  }
+  clientPromise = global._mongoClientPromise;
+} else {
+  client = new MongoClient(uri, options);
+  clientPromise = client.connect();
+}
+
+export default clientPromise;
+```
+</details>
 
 # Output
 
-## Create project
+## Create project: v0.0
 
 ![342035064-d4999467-6800-41f7-9418-0a3a419a053c](https://github.com/AlbertProfe/next-flix-router/assets/20115148/c14e62dc-b1d0-43fe-9a02-03742481b12f)
 
@@ -224,4 +647,5 @@ Choose the following options:
 ![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/7141c757-71d3-446d-8f79-adde362b8cad)
 
 
+## v0.2
 
