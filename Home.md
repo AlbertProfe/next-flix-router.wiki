@@ -638,6 +638,8 @@ export default clientPromise;
 
 ## v0.1
 
+basic version just with `movies` (no pagination, neither groups, no detail movie, no home) and add-movie
+
 **home**
 
 ![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/9f593cce-9b4a-4a83-9f8a-43bdf602323c)
@@ -657,9 +659,24 @@ export default clientPromise;
 
 
 
-## v0.2
+## v0.2 
+
+group pagination placeholder
 
 ![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/97a01f2b-40c6-48c5-9a0e-541b48336610)
 
 ![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/c2a26b18-7227-47e9-8afb-c5124e1c669d)
+
+## v0.3
+
+pagination working: `interface` `Movie`
+
+page 1
+
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/653b7a3f-c62c-4d91-ad5d-51c9abe15789)
+
+page 6
+
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/11ddb12b-afe1-4eb4-a0e2-178174e1092e)
+
 
