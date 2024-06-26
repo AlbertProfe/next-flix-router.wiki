@@ -35,6 +35,16 @@ NextJS:
 
 ![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/4814a27e-e472-4a60-b722-a65a441305cd)
 
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/fd83c30a-c05c-4b00-92de-49e9cc9dff93)
+
+1. Root component: `page.tsx` (home)
+2. `layout.tsx`
+3. Server side: **actions**
+4. Client side:
+    - `movies` domain: `movies`
+    - add `movie` domain: `add-movie`
+5. libraries/communication: `mongodb.ts`
+
 
 # NextJS Router
 
