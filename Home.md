@@ -208,6 +208,8 @@ Choose the following options:
 
 ## Components
 
+### version 0.2
+
 **scr/app/**
 
 <details>
@@ -629,6 +631,60 @@ if (process.env.NODE_ENV === 'development') {
 export default clientPromise;
 ```
 </details>
+
+### version 0.3
+
+**scr/types**
+
+<details>
+    <summary>Movie.ts</summary>
+
+```ts
+export interface Movie {
+  _id: string;
+  title: string;
+  year?: number;
+  poster?: string;
+  plot?: string;
+  rated?: string;
+  runtime?: number;
+}
+```
+</details>
+
+**scr/lib**
+
+<details>
+    <summary>mongodb.ts</summary>
+
+```tsx
+import { MongoClient } from 'mongodb';
+
+const uri = process.env.MONGODB_URI as string;
+const options = {};
+
+let client;
+let clientPromise: Promise<MongoClient>;
+
+if (!process.env.MONGODB_URI) {
+  throw new Error('Add Mongo URI to .env.local');
+}
+
+if (process.env.NODE_ENV === 'development') {
+  if (!global._mongoClientPromise) {
+    client = new MongoClient(uri, options);
+    global._mongoClientPromise = client.connect();
+  }
+  clientPromise = global._mongoClientPromise;
+} else {
+  client = new MongoClient(uri, options);
+  clientPromise = client.connect();
+}
+
+export default clientPromise;
+```
+</details>
+
 
 # Output
 
