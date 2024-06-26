@@ -879,6 +879,155 @@ export default function MoviesList({
 ```
 </details>
 
+### version 0.4
+
+**scr/app/actions**
+
+<details>
+    <summary>actions.ts</summary>
+
+```tsx
+'use server'
+import clientPromise from '@/lib/mongodb';
+import { ObjectId } from 'mongodb';
+import { Movie } from '../../types/Movie';
+
+export async function getMovies(page: number, limit = 20): Promise<{ movies: Movie[], total: number }> {
+  // ... (existing code)
+}
+
+export async function addMovie(movieData: any) {
+  // ... (existing code)
+}
+
+export async function getMovie(id: string) {
+  // ... (existing code)
+}
+
+export async function getMovieByTitle(title: string): Promise<Movie[]> {
+  const client = await clientPromise;
+  const db = client.db('sample_mflix');
+  
+  const movies = await db.collection('movies')
+    .find({ title: { $regex: title, $options: 'i' } })
+    .project({
+      title: 1,
+      year: 1,
+      poster: 1,
+      plot: 1,
+      rated: 1,
+      runtime: 1
+    })
+    .limit(10)
+    .toArray() as Movie[];
+
+  return movies;
+}
+}
+```
+</details>
+
+**scr/app/search-movie**
+
+<details>
+    <summary>page.ts</summary>
+
+```tsx
+// pages/search.tsx
+"use client";
+import React, { useState } from "react";
+import { getMovieByTitle } from "../actions/actions";
+import MovieSearchResults from "./MovieSearchResults";
+import { Movie } from "../../types/Movie";
+
+const SearchPage: React.FC = () => {
+  const [searchTerm, setSearchTerm] = useState("");
+  const [searchResults, setSearchResults] = useState<Movie[]>([]);
+
+  const handleSearch = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (searchTerm.trim()) {
+      const results = await getMovieByTitle(searchTerm);
+      setSearchResults(results);
+    }
+  };
+
+  return (
+    <div className="container mx-auto p-4">
+      <h1 className="text-2xl font-bold mb-4">Search Movies</h1>
+      <form onSubmit={handleSearch} className="mb-4">
+        <input
+          type="text"
+          value={searchTerm}
+          onChange={(e) => setSearchTerm(e.target.value)}
+          placeholder="Enter movie title"
+          className="px-4 py-2 border rounded-l-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+        />
+        <button
+          type="submit"
+          className="px-4 py-2 bg-blue-500 text-white rounded-r-md hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500"
+        >
+          Search
+        </button>
+      </form>
+      <MovieSearchResults movies={searchResults} />
+    </div>
+  );
+};
+
+export default SearchPage;
+
+
+```
+</details>
+
+<details>
+    <summary>MovieSearchResults.tsx</summary>
+
+```tsx
+// components/MovieSearchResults.tsx
+import React from "react";
+import { Movie } from "../../types/Movie";
+
+interface MovieSearchResultsProps {
+  movies: Movie[];
+}
+
+const MovieSearchResults: React.FC<MovieSearchResultsProps> = ({ movies }) => {
+  if (movies.length === 0) {
+    return <p>No movies found.</p>;
+  }
+
+  return (
+    <table className="min-w-full bg-white border border-gray-300">
+      <thead>
+        <tr>
+          <th className="px-4 py-2 border-b">Title</th>
+          <th className="px-4 py-2 border-b">Year</th>
+          <th className="px-4 py-2 border-b">Rated</th>
+          <th className="px-4 py-2 border-b">Runtime</th>
+        </tr>
+      </thead>
+      <tbody>
+        {movies.map((movie) => (
+          <tr key={movie._id}>
+            <td className="px-4 py-2 border-b">{movie.title}</td>
+            <td className="px-4 py-2 border-b">{movie.year}</td>
+            <td className="px-4 py-2 border-b">{movie.rated}</td>
+            <td className="px-4 py-2 border-b">{movie.runtime}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+};
+
+export default MovieSearchResults;
+
+```
+</details>
+
+
 
 # Output
 
