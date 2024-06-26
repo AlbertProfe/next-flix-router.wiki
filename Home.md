@@ -49,6 +49,8 @@ NextJS:
     - add `movie` domain: `add-movie`
 5. libraries/communication: `mongodb.ts`
 
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/72030628-4e19-4f4b-ab8b-1d202c5fde2d)
+
 
 # NextJS Router
 
