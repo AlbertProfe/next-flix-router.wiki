@@ -933,3 +933,15 @@ group page 2, page 11
 
 ![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/4b2a2b2b-1950-4658-a764-6856f6425cca)
 
+## v0.4
+
+search by title
+
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/456a9e52-a558-43e8-9b1f-48cdf55643c1)
+
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/9efb8aa4-ff73-403d-9118-ba90d4bea155)
+
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/b34ea766-3726-41ed-98d1-a90630aa6687)
+
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/8450835a-864a-4789-847c-d2e98e0e57c6)
+
