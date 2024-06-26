@@ -35,6 +35,9 @@ NextJS:
 
 ![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/4814a27e-e472-4a60-b722-a65a441305cd)
 
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/b0314a68-1de7-4419-be28-48c2ec041d25)
+
+
 ![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/86a35999-dd5d-4519-b23c-90915ad434b9)
 
 
