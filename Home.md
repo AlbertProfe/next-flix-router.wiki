@@ -1471,4 +1471,11 @@ delete movie
 
 ![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/fde73906-f276-47dd-ab62-95c1fe9e118b)
 
+## v0.7
+
+add movie detail to search movie
+
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/69c50b02-31d7-4c0a-a081-0cc6fe333c12)
+
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/0e51c808-a213-47e2-ae09-64f6947de594)
 
