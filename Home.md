@@ -1293,3 +1293,13 @@ movie detail
 ![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/95d9553d-47ac-4a9c-b3f1-13d40ec1bd3e)
 
 ![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/89a2b6cc-8c5b-4294-bfc1-691292952d2c)
+
+## v0.6
+
+delete movie
+
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/6d916714-efb4-49c9-9c8e-f068603cc302)
+
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/fde73906-f276-47dd-ab62-95c1fe9e118b)
+
+
