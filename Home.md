@@ -1102,3 +1102,7 @@ search by title
 ## v0.5
 
 movie detail
+
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/95d9553d-47ac-4a9c-b3f1-13d40ec1bd3e)
+
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/89a2b6cc-8c5b-4294-bfc1-691292952d2c)
