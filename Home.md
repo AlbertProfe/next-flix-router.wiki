@@ -1216,6 +1216,224 @@ export default function MoviesList({
 
 
 
+### version 0.6
+
+**scr/app/actions**
+
+<details>
+    <summary>actions.ts</summary>
+
+```tsx
+'use server'
+import clientPromise from '@/lib/mongodb';
+import { ObjectId } from 'mongodb';
+import { Movie } from '../../types/Movie';
+
+export async function getMovies(page: number, limit = 20): Promise<{ movies: Movie[], total: number }> {
+  // ... (existing code)
+}
+
+export async function addMovie(movieData: any) {
+  // ... (existing code)
+}
+
+export async function getMovie(id: string): Promise<Movie | null> {
+   // ... (existing code)
+}
+
+
+export async function getMovieByTitle(title: string): Promise<Movie[]> {
+    // ... (existing code)
+}
+
+export async function deleteMovieById(id: string): Promise<boolean> {
+  try {
+    const client = await clientPromise;
+    const db = client.db('sample_mflix'); // Ensure this is your correct database name
+    const result = await db.collection('movies').deleteOne({ _id: new ObjectId(id) });
+
+    if (result.deletedCount === 1) {
+      return true;
+    } else {
+      return false;
+    }
+  } catch (error) {
+    console.error('Error deleting movie:', error);
+    return false;
+  }
+}
+
+}
+```
+</details>
+
+**scr/app/movies/[id]/page**
+
+<details>
+    <summary>page.ts</summary>
+
+```tsx
+
+import MovieDetail from "./MovieDetail";
+import { getMovie, deleteMovieById } from "../../actions/actions";
+import { redirect } from "next/navigation";
+
+
+
+export default async function MovieDetailPage({
+  params,
+}: {
+  params: { id: string };
+}) {
+  const movie = await getMovie(params.id);
+
+  if (!movie) {
+    return <div>Movie not found</div>;
+  }
+
+  async function handleDelete() {
+    "use server";
+    const success = await deleteMovieById(params.id);
+    if (success) {
+      redirect("/movies");
+    } else {
+      console.error("Failed to delete movie");
+      // You might want to handle this error case differently
+    }
+  }
+
+  return <MovieDetail movie={movie} onDelete={handleDelete} />;
+}
+
+```
+</details>
+
+<details>
+    <summary>MovieDetail.tsx</summary>
+
+```tsx
+"use client";
+
+import Image from "next/image";
+import { Movie } from "@/types/Movie";
+import NotFoundPortrait from "../../../../public/notfound_portrait.jpg";
+import { useState } from "react";
+
+interface MovieDetailProps {
+  movie: Movie;
+  onDelete: () => Promise<void>;
+}
+
+export default function MovieDetail({ movie, onDelete }: MovieDetailProps) {
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  const handleDelete = async () => {
+    if (window.confirm("Are you sure you want to delete this movie?")) {
+      setIsDeleting(true);
+      try {
+        await onDelete();
+      } catch (error) {
+        console.error("Error deleting movie:", error);
+        alert("Failed to delete the movie. Please try again.");
+      } finally {
+        setIsDeleting(false);
+      }
+    }
+  };
+
+  return (
+    <div className="container mx-auto p-4">
+      <div className="bg-white shadow-lg rounded-xl overflow-hidden">
+        <div className="md:flex">
+          <div className="md:flex-shrink-0">
+            <Image
+              src={movie.poster || NotFoundPortrait}
+              alt={movie.title}
+              width={300}
+              height={450}
+              objectFit="cover"
+            />
+          </div>
+          <div className="p-8">
+            <h1 className="text-2xl font-bold text-gray-900 mb-2">
+              {movie.title}
+            </h1>
+            <p className="text-sm text-gray-600 mb-4">
+              {movie.year && `Year: ${movie.year}`}
+              {movie.rated && ` | Rated: ${movie.rated}`}
+              {movie.runtime && ` | Runtime: ${movie.runtime} min`}
+            </p>
+            {movie.plot && <p className="text-gray-700 mb-4">{movie.plot}</p>}
+            <button
+              onClick={handleDelete}
+              disabled={isDeleting}
+              className="bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600 disabled:bg-red-300"
+            >
+              {isDeleting ? "Deleting..." : "Delete Movie"}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+```
+</details>
+
+
+**scr/app/movies**
+
+<details>
+    <summary>MoviesList.ts</summary>
+
+```tsx
+"use client";
+// imports
+
+interface MoviesListProps {
+  initialMovies: Movie[];
+  initialTotal: number;
+  initialPage: number;
+}
+
+export default function MoviesList({
+  initialMovies,
+  initialTotal,
+  initialPage,
+}: MoviesListProps) {
+  
+  // business logic here: hooks, useReffect, fetch movies, handlers, renderPageButtons
+
+  return (
+    <div>
+      <div className="container p-4">
+        <div className="columns-3 m-8 gap-y-8">
+          {movies.map((movie: any) => (
+            <div
+              key={movie._id}
+              className="bg-white shadow-lg rounded-xl overflow-hidden mb-8">
+              <Link href={`/movies/${movie._id}`}>
+              
+              // code here
+
+              </Link>
+            </div>
+          ))}
+        </div>
+      </div>
+
+       // code here
+    
+
+  </div>
+  );
+}
+
+```
+</details>
+
+
 # Output
 
 ## Create project: v0.0
