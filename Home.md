@@ -1086,7 +1086,7 @@ export async function getMovieByTitle(title: string): Promise<Movie[]> {
 ```
 </details>
 
-**scr/app/movies/[id]/page**
+**scr/app/movies/[id]/**
 
 <details>
     <summary>page.ts</summary>
@@ -1267,7 +1267,7 @@ export async function deleteMovieById(id: string): Promise<boolean> {
 ```
 </details>
 
-**scr/app/movies/[id]/page**
+**scr/app/movies/[id]/**
 
 <details>
     <summary>page.ts</summary>
@@ -1382,56 +1382,7 @@ export default function MovieDetail({ movie, onDelete }: MovieDetailProps) {
 </details>
 
 
-**scr/app/movies**
 
-<details>
-    <summary>MoviesList.ts</summary>
-
-```tsx
-"use client";
-// imports
-
-interface MoviesListProps {
-  initialMovies: Movie[];
-  initialTotal: number;
-  initialPage: number;
-}
-
-export default function MoviesList({
-  initialMovies,
-  initialTotal,
-  initialPage,
-}: MoviesListProps) {
-  
-  // business logic here: hooks, useReffect, fetch movies, handlers, renderPageButtons
-
-  return (
-    <div>
-      <div className="container p-4">
-        <div className="columns-3 m-8 gap-y-8">
-          {movies.map((movie: any) => (
-            <div
-              key={movie._id}
-              className="bg-white shadow-lg rounded-xl overflow-hidden mb-8">
-              <Link href={`/movies/${movie._id}`}>
-              
-              // code here
-
-              </Link>
-            </div>
-          ))}
-        </div>
-      </div>
-
-       // code here
-    
-
-  </div>
-  );
-}
-
-```
-</details>
 
 
 # Output
