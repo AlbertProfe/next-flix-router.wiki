@@ -37,8 +37,6 @@ NextJS:
 
 ![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/b0314a68-1de7-4419-be28-48c2ec041d25)
 
-![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/563c6240-e1c5-4a9f-8aca-f7f956685077)
-
 
 ![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/86a35999-dd5d-4519-b23c-90915ad434b9)
 
@@ -50,6 +48,12 @@ NextJS:
     - `movies` domain: `movies`
     - add `movie` domain: `add-movie`
 5. libraries/communication: `mongodb.ts`
+
+**Final tree-folder**
+
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/563c6240-e1c5-4a9f-8aca-f7f956685077)
+
+**pages vs app router**
 
 ![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/72030628-4e19-4f4b-ab8b-1d202c5fde2d)
 
