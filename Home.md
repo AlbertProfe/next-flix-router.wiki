@@ -37,6 +37,8 @@ NextJS:
 
 ![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/b0314a68-1de7-4419-be28-48c2ec041d25)
 
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/563c6240-e1c5-4a9f-8aca-f7f956685077)
+
 
 ![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/86a35999-dd5d-4519-b23c-90915ad434b9)
 
@@ -152,8 +154,6 @@ The React components defined in special files of a route segment are rendered in
 ![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/9673d878-0436-473b-afa2-3eba42ffd503)
 
 
-
-
 # Code
 
 ## Create project
@@ -182,7 +182,6 @@ Choose the following options:
 ![342287047-e5529420-04a3-49fd-b677-e36d2367fb30](https://github.com/AlbertProfe/next-flix-router/assets/20115148/f85e6b15-722b-4bdb-a57f-9adbfa26547c)
 
 
-
 ```
 ✔ Would you like to use TypeScript? … No / Yes
 ✔ Would you like to use ESLint? … No / Yes
@@ -193,7 +192,6 @@ Choose the following options:
 ✔ What import alias would you like configured? … @/*
 
 ```
-
 
 | Question                                                                                  | Explanation                                                      |
 |-------------------------------------------------------------------------------------------|------------------------------------------------------------------|
@@ -207,6 +205,9 @@ Choose the following options:
 
 
 ## Components
+
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/c8f3a7f3-e55f-463c-aa1e-aaacb1a6c801)
+
 
 ### version 0.2
 
