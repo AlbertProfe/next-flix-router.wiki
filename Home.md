@@ -1161,7 +1161,7 @@ export default function MovieDetail({ movie }: MovieDetailProps) {
 **scr/app/movies**
 
 <details>
-    <summary>MovieList.ts</summary>
+    <summary>MoviesList.ts</summary>
 
 ```tsx
 "use client";
