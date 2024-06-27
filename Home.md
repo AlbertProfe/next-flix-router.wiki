@@ -1027,6 +1027,188 @@ export default MovieSearchResults;
 ```
 </details>
 
+### version 0.5
+
+**scr/app/actions**
+
+<details>
+    <summary>actions.ts</summary>
+
+```tsx
+'use server'
+import clientPromise from '@/lib/mongodb';
+import { ObjectId } from 'mongodb';
+import { Movie } from '../../types/Movie';
+
+export async function getMovies(page: number, limit = 20): Promise<{ movies: Movie[], total: number }> {
+  // ... (existing code)
+}
+
+export async function addMovie(movieData: any) {
+  // ... (existing code)
+}
+
+export async function getMovie(id: string): Promise<Movie | null> {
+  try {
+    const client = await clientPromise;
+    const db = client.db('sample_mflix'); // Make sure this is your correct database name
+    const movie = await db.collection('movies').findOne({ _id: new ObjectId(id) });
+
+    if (!movie) return null;
+    console.log("movie:", movie)
+    
+    return {
+      _id: movie._id.toString(),
+      title: movie.title,
+      year: movie.year,
+      poster: movie.poster,
+      plot: movie.plot,
+      rated: movie.rated,
+      runtime: movie.runtime
+    } as Movie;
+  } catch (error) {
+    console.error('Error fetching movie:', error);
+    return null;
+  }
+}
+
+
+export async function getMovieByTitle(title: string): Promise<Movie[]> {
+    // ... (existing code)
+}
+
+}
+```
+</details>
+
+**scr/app/movies/[id]/page**
+
+<details>
+    <summary>page.ts</summary>
+
+```tsx
+
+import { useRouter } from "next/router";
+import { useEffect } from "react";
+import MovieDetail from "./MovieDetail";
+import { getMovie } from "../../actions/actions";
+
+export default async function MovieDetailPage({
+  params,
+}: {
+  params: { id: string };
+}) {
+  const movie = await getMovie(params.id);
+
+  if (!movie) {
+    return <div>Movie not found</div>;
+  }
+
+  return <MovieDetail movie={movie} />;
+}
+
+```
+</details>
+
+<details>
+    <summary>MovieDetail.tsx</summary>
+
+```tsx
+import Image from "next/image";
+import { Movie } from "@/types/Movie";
+import NotFoundPortrait from "../../../../public/notfound_portrait.jpg";
+
+interface MovieDetailProps {
+  movie: Movie;
+}
+
+export default function MovieDetail({ movie }: MovieDetailProps) {
+  return (
+    <div className="container mx-auto p-4">
+      <div className="bg-white shadow-lg rounded-xl overflow-hidden">
+        <div className="md:flex">
+          <div className="md:flex-shrink-0">
+            <Image
+              src={movie.poster || NotFoundPortrait}
+              alt={movie.title}
+              width={300}
+              height={450}
+              objectFit="cover"
+            />
+          </div>
+          <div className="p-8">
+            <h1 className="text-2xl font-bold text-gray-900 mb-2">
+              {movie.title}
+            </h1>
+            <p className="text-sm text-gray-600 mb-4">
+              {movie.year && `Year: ${movie.year}`}
+              {movie.rated && ` | Rated: ${movie.rated}`}
+              {movie.runtime && ` | Runtime: ${movie.runtime} min`}
+            </p>
+            {movie.plot && <p className="text-gray-700 mb-4">{movie.plot}</p>}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+
+```
+</details>
+
+
+**scr/app/movies**
+
+<details>
+    <summary>MovieList.ts</summary>
+
+```tsx
+"use client";
+// imports
+
+interface MoviesListProps {
+  initialMovies: Movie[];
+  initialTotal: number;
+  initialPage: number;
+}
+
+export default function MoviesList({
+  initialMovies,
+  initialTotal,
+  initialPage,
+}: MoviesListProps) {
+  
+  // business logic here: hooks, useReffect, fetch movies, handlers, renderPageButtons
+
+  return (
+    <div>
+      <div className="container p-4">
+        <div className="columns-3 m-8 gap-y-8">
+          {movies.map((movie: any) => (
+            <div
+              key={movie._id}
+              className="bg-white shadow-lg rounded-xl overflow-hidden mb-8">
+              <Link href={`/movies/${movie._id}`}>
+              
+              // code here
+
+              </Link>
+            </div>
+          ))}
+        </div>
+      </div>
+
+       // code here
+    
+
+  </div>
+  );
+}
+
+```
+</details>
+
 
 
 # Output
