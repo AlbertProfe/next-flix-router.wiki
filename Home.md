@@ -1,8 +1,9 @@
 # Project Overview
 
-- Create a **NextJS** project latest
-- Connect server **NextJS** to mongoDB
-- client/server side rendering and data fetching with **server actions**
+- Create a **NextJS** project (>14.x)
+- Connect server **NextJS** to MongoDB
+- client/server-side rendering and data fetching with **server actions**
+- CRUD, detail, search operations.
 
 # Tech stack
 
