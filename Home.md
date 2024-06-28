@@ -1607,7 +1607,7 @@ export default async function MovieDetailPage({
 
 
 <details>
-    <summary>MovieDtail.tsx</summary>
+    <summary>MovieDetail.tsx</summary>
 
 ```tsx
 "use client";
