@@ -1550,3 +1550,28 @@ add movie detail to search movie
 
 ![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/0e51c808-a213-47e2-ae09-64f6947de594)
 
+## v0.8
+
+update movie
+
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/4ed8f8e1-bf9e-4a0a-b17a-829b7ca98fc8)
+
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/1d1bb9b9-5d24-4ce6-8005-73cef8867f5d)
+
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/49c74ca7-a20b-4815-a052-7f268184bd2f)
+
+Let's hardcode and error:
+
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/8580d2ec-d73d-4da1-bb48-b19aa6f57b7b)
+
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/6121e7b7-c48d-47a1-8810-c522e56a9035)
+
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/c56f1799-8daa-4825-85c1-687cdbabbe05)
+
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/26267e2e-dfe4-4089-b32c-577d6adb5023)
+
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/e09d5815-1c22-4870-82b3-cdffeebc1eb1)
+
+
+
+
