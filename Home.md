@@ -1384,6 +1384,58 @@ export default function MovieDetail({ movie, onDelete }: MovieDetailProps) {
 
 ### version 0.7
 
+**scr/app/actions**
+
+<details>
+    <summary>actions.ts</summary>
+
+```tsx
+'use server'
+import clientPromise from '@/lib/mongodb';
+import { ObjectId } from 'mongodb';
+import { Movie } from '../../types/Movie';
+
+export async function getMovies(page: number, limit = 20): Promise<{ movies: Movie[], total: number }> {
+  // ... (existing code)
+}
+
+export async function addMovie(movieData: any) {
+  // ... (existing code)
+}
+
+export async function getMovie(id: string): Promise<Movie | null> {
+   // ... (existing code)
+}
+
+
+export async function getMovieByTitle(title: string): Promise<Movie[]> {
+  const client = await clientPromise;
+  const db = client.db('sample_mflix');
+  
+  const movies = await db.collection('movies')
+    .find({ title: { $regex: title, $options: 'i' } })
+    .project({
+      title: 1,
+      year: 1,
+      poster: 1,
+      plot: 1,
+      rated: 1,
+      runtime: 1
+    })
+    .limit(10)
+    .toArray() as Movie[];
+
+  return movies;
+}
+
+export async function deleteMovieById(id: string): Promise<boolean> {
+    // ... (existing code)
+}
+
+}
+```
+</details>
+
 **scr/app/search-movie**
 
 <details>
@@ -1438,6 +1490,379 @@ export default MovieSearchResults;
 
 ```
 </details>
+
+
+### version 0.8
+
+**scr/app/actions**
+
+<details>
+    <summary>actions.ts</summary>
+
+```tsx
+'use server'
+import clientPromise from '@/lib/mongodb';
+import { ObjectId } from 'mongodb';
+import { Movie } from '../../types/Movie';
+
+export async function getMovies(page: number, limit = 20): Promise<{ movies: Movie[], total: number }> {
+  // ... (existing code)
+}
+
+export async function addMovie(movieData: any) {
+  // ... (existing code)
+}
+
+export async function getMovie(id: string): Promise<Movie | null> {
+  // ... (existing code)
+}
+
+export async function getMovieByTitle(title: string): Promise<Movie[]> {
+  // ... (existing code)
+}
+
+export async function deleteMovieById(id: string): Promise<boolean> {
+   // ... (existing code)
+}
+
+export async function updateMovieById(id: string, updateData: Partial<Movie>): Promise<boolean> {
+  try {
+    const client = await clientPromise;
+    const db = client.db('sample_mflix'); // Ensure this is your correct database name
+    const result = await db.collection('movies').updateOne(
+      { _id: new ObjectId(id) },
+      { $set: updateData }
+    );
+
+    return result.modifiedCount === 1;
+  } catch (error) {
+    console.error('Error updating movie:', error);
+    return false;
+  }
+}
+
+}
+```
+</details>
+
+**scr/app/movies/[id]**
+
+<details>
+    <summary>page.ts</summary>
+
+```tsx
+
+import MovieDetail from "./MovieDetail";
+import {
+  getMovie,
+  deleteMovieById,
+  updateMovieById,
+} from "../../actions/actions";
+import { redirect } from "next/navigation";
+import { Movie } from "@/types/Movie";
+
+
+export default async function MovieDetailPage({
+  params,
+}: {
+  params: { id: string };
+}) {
+  const movie = await getMovie(params.id);
+
+  if (!movie) {
+    return <div>Movie not found</div>;
+  }
+
+  async function handleDelete() {
+    "use server";
+    const success = await deleteMovieById(params.id);
+    if (success) {
+      redirect("/movies");
+    } else {
+      console.error("Failed to delete movie");
+      // You might want to handle this error case differently
+    }
+  }
+
+   async function handleUpdate(updateData: Partial<Movie>) {
+     "use server";
+     const success = await updateMovieById(params.id, updateData);
+     if (success) {
+       // Refresh the page to show updated data
+       redirect(`/movies/${params.id}`);
+     }
+     return success;
+   }
+
+  return (
+    <MovieDetail
+      movie={movie}
+      onDelete={handleDelete}
+      onUpdate={handleUpdate}
+    />
+  );
+}
+```
+</details>
+
+
+<details>
+    <summary>Movietail.tsx</summary>
+
+```tsx
+"use client";
+
+import Image from "next/image";
+import { Movie } from "@/types/Movie";
+import NotFoundPortrait from "../../../../public/notfound_portrait.jpg";
+import { useState } from "react";
+import UpdateMovie from "./UpdateMovie";
+
+interface MovieDetailProps {
+  movie: Movie;
+  onDelete: () => Promise<void>;
+  onUpdate: (updateData: Partial<Movie>) => Promise<boolean>;
+}
+
+export default function MovieDetail({ movie, onDelete, onUpdate }: MovieDetailProps) {
+  const [isDeleting, setIsDeleting] = useState(false);
+  const [isUpdating, setIsUpdating] = useState(false);
+
+  const handleDelete = async () => {
+    if (window.confirm("Are you sure you want to delete this movie?")) {
+      setIsDeleting(true);
+      try {
+        await onDelete();
+      } catch (error) {
+        console.error("Error deleting movie:", error);
+        alert("Failed to delete the movie. Please try again.");
+      } finally {
+        setIsDeleting(false);
+      }
+    }
+  };
+
+  const handleUpdate = () => {
+    setIsUpdating(true);
+  };
+
+  if (isUpdating) {
+    return (
+      <UpdateMovie
+        movie={movie}
+        onUpdate={onUpdate}
+        onCancel={() => setIsUpdating(false)}
+      />
+    );
+  }
+
+  return (
+    <div className="container mx-auto p-4">
+      <div className="bg-white shadow-lg rounded-xl overflow-hidden">
+        <div className="md:flex">
+          <div className="md:flex-shrink-0">
+            <Image
+              src={movie.poster || NotFoundPortrait}
+              alt={movie.title}
+              width={300}
+              height={450}
+              objectFit="cover"
+            />
+          </div>
+          <div className="p-8">
+            <h1 className="text-2xl font-bold text-gray-900 mb-2">
+              {movie.title}
+            </h1>
+            <p className="text-sm text-gray-600 mb-4">
+              {movie.year && `Year: ${movie.year}`}
+              {movie.rated && ` | Rated: ${movie.rated}`}
+              {movie.runtime && ` | Runtime: ${movie.runtime} min`}
+            </p>
+            {movie.plot && <p className="text-gray-700 mb-4">{movie.plot}</p>}
+            <button
+              onClick={handleDelete}
+              disabled={isDeleting}
+              className="bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600 disabled:bg-red-300"
+            >
+              {isDeleting ? "Deleting..." : "Delete Movie"}
+            </button>
+            {" "}
+            <button
+              onClick={handleUpdate}
+              className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600"
+            >
+              Update Movie
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+```
+</details>
+
+
+
+<details>
+    <summary>UpdateMovie.ts</summary>
+
+```tsx
+
+"use client";
+
+import { useState } from "react";
+import { Movie } from "@/types/Movie";
+
+
+interface UpdateMovieProps {
+  movie: Movie;
+  onUpdate: (updateData: Partial<Movie>) => Promise<boolean>;
+  onCancel: () => void;
+}
+
+export default function UpdateMovie({
+  movie,
+  onUpdate,
+  onCancel,
+}: UpdateMovieProps) {
+  const [title, setTitle] = useState(movie.title);
+  const [year, setYear] = useState(movie.year?.toString() || "");
+  const [rated, setRated] = useState(movie.rated || "");
+  const [runtime, setRuntime] = useState(movie.runtime?.toString() || "");
+  const [plot, setPlot] = useState(movie.plot || "");
+  const [isUpdating, setIsUpdating] = useState(false);
+
+ 
+ 
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsUpdating(true);
+    const updateData: Partial<Movie> = {
+      title,
+      year: year ? parseInt(year) : undefined,
+      rated,
+      runtime: runtime ? parseInt(runtime) : undefined,
+      plot,
+    };
+    try {
+    const success = await onUpdate(updateData);
+    } catch (error) {
+        alert("Failed to update movie. Please try again.");
+    } finally {
+      setIsUpdating(false);
+      onCancel(); // Go back to movie detail view
+    }
+   
+  };
+
+  return (
+    <div className="container mx-auto p-4">
+      <form
+        onSubmit={handleSubmit}
+        className="bg-white shadow-lg rounded-xl p-8"
+      >
+        <h2 className="text-2xl font-bold text-gray-900 mb-6">Update Movie</h2>
+        <div className="mb-4">
+          <label
+            htmlFor="title"
+            className="block text-gray-700 text-sm font-bold mb-2"
+          >
+            Title
+          </label>
+          <input
+            type="text"
+            id="title"
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+            className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+          />
+        </div>
+        <div className="mb-4">
+          <label
+            htmlFor="year"
+            className="block text-gray-700 text-sm font-bold mb-2"
+          >
+            Year
+          </label>
+          <input
+            type="number"
+            id="year"
+            value={year}
+            onChange={(e) => setYear(e.target.value)}
+            className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+          />
+        </div>
+        <div className="mb-4">
+          <label
+            htmlFor="rated"
+            className="block text-gray-700 text-sm font-bold mb-2"
+          >
+            Rated
+          </label>
+          <input
+            type="text"
+            id="rated"
+            value={rated}
+            onChange={(e) => setRated(e.target.value)}
+            className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+          />
+        </div>
+        <div className="mb-4">
+          <label
+            htmlFor="runtime"
+            className="block text-gray-700 text-sm font-bold mb-2"
+          >
+            Runtime (minutes)
+          </label>
+          <input
+            type="number"
+            id="runtime"
+            value={runtime}
+            onChange={(e) => setRuntime(e.target.value)}
+            className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+          />
+        </div>
+        <div className="mb-6">
+          <label
+            htmlFor="plot"
+            className="block text-gray-700 text-sm font-bold mb-2"
+          >
+            Plot
+          </label>
+          <textarea
+            id="plot"
+            value={plot}
+            onChange={(e) => setPlot(e.target.value)}
+            className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline h-32"
+          ></textarea>
+        </div>
+        <div className="flex items-center justify-between">
+          <button
+            type="submit"
+            disabled={isUpdating}
+            className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
+          >
+            {isUpdating ? "Updating..." : "Update Movie"}
+          </button>
+          <button
+            type="button"
+            onClick={onCancel}
+            className="bg-gray-500 hover:bg-gray-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
+          >
+            Cancel
+          </button>
+        </div>
+      </form>
+    </div>
+  );
+}
+
+```
+</details>
+
+
 
 # Commits
 
