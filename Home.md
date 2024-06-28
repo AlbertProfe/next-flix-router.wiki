@@ -67,28 +67,28 @@ NextJS:
 
 Server Actions are **asynchronous functions** that are executed on the server. They can be used in Server and Client Components to handle form submissions and data mutations in Next.js applications.
 
-## Server Components
-
-Server components, a prime addition to the App Router, renders on the server and streams to the client. This accelerates page loading and enhances performance. They speed up page load times as different page contents are loaded in small chunks and independently.
-
-Note that they don't support client-side actions like click events and React hooks (useState , useRef). To convert a server component into a client component, mark it with use client at the beginning of the file.
-
-## Selecting the Appropriate Tool
-
-
-When making the choice between the Pages Directory and the App Router, it is crucial to take into account your individual needs and objectives. Here are a few factors to bear in mind:
-
-1. Stability vs Flexibility: If your main concerns are stability and user-friendliness, the Pages Directory is a dependable option. It provides a solid foundation for simple routing tasks. However, if you require more flexibility and the ability to customize, the App Router might be a more suitable choice.
-
-2. Development speed: The Pages Directory offers a fast and efficient approach to creating and managing pages, making it ideal for speedy development. Conversely, due to its advanced capabilities, the App Router may cause more upfront configuration and development effort.
-
-3. Complex routing scenarios: If your application requires intricate routing scenarios like nested routes or dynamic routing based on external data, the App Router's programmability can be a significant advantage.
-
-Ultimately, the key to making well-informed decisions lies in staying knowledgeable about the capabilities and trade-offs of both the Pages Directory and the App Router.
-
 ## Overview
 
 [Data Fetching: Server Actions and Mutations | Next.js](https://nextjs.org/docs/app/building-your-application/data-fetching/server-actions-and-mutations)
+
+**Server components**, a prime addition to the App Router, renders on the server and streams to the client. This accelerates page loading and enhances performance. They speed up page load times as different page contents are loaded in small chunks and independently.
+
+Note that they don't support client-side actions like click events and React hooks (`useState` , `useRef`). To convert a server component into a client component, mark it with use client at the beginning of the file.
+
+## Selecting the Appropriate Tool: `pages vs. app`
+
+
+When choosing between the **Pages Directory and the App Router**, it is crucial to consider your individual needs and objectives. Here are a few factors to bear in mind:
+
+1. **Stability vs Flexibility:** If your main concerns are stability and user-friendliness, the Pages Directory is dependable. It provides a solid foundation for simple routing tasks. However, if you require more flexibility and the ability to customize, the App Router might be a more suitable choice.
+
+2. **Development speed**: The Pages Directory offers a fast and efficient approach to creating and managing pages, making it ideal for speedy development. Conversely, the App Router may cause more upfront configuration and development effort due to its advanced capabilities.
+
+3. **Complex routing scenarios**: If your application requires intricate routing scenarios like nested routes or dynamic routing based on external data, the App Router's programmability can be a significant advantage.
+
+
+
+
 
 ## Architecture
 
