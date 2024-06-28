@@ -11,6 +11,9 @@ A **slug** is a part of a URL that is typically used to identify a particular pa
   - Use `getStaticPaths` to define available slugs.
   - Use `getStaticProps` to fetch data based on the slug.
 
+> [!NOTE]
+> A **slug **is a string that can only include characters, numbers, dashes, and underscores. It is the part of a [URL](https://en.wikipedia.org/wiki/URL) that identifies a particular page on a website, in a human-friendly form.
+
 
 ## Why Use Slugs?
 1. **Readability**: Slugs make URLs easy to read and understand. Instead of a complex string of characters, you have descriptive text.
