@@ -1879,7 +1879,7 @@ export default function UpdateMovie({
 | v0.4 | Jun 26, 2024 | feature search by title | [ba5340](https://github.com/AlbertProfe/next-flix-router/tree/ba5340bb1297b87d6b7a01250a2b1793ac5a55e1) |
 | v0.3 | Jun 26, 2024 | pagination with movie interface | [a7fa9e](https://github.com/AlbertProfe/next-flix-router/tree/a7fa9eacb321bbc5ae31ea56663ba2c5228e0f7b) |
 | --- | Jun 26, 2024 | search movie template | -- |
-| v0.2 | Jun 25, 2024 | pagesGroup by 10 page by 20, template, this version is not functional | [cb4ce9](https://github.com/AlbertProfe/next-flix-router/tree/cb4ce9bcfbb85c7da4ab0cf37f876b28514d98d2) |
+| v0.2 | Jun 25, 2024 | pagesGroup by 10-page, page by 20-movies, **temptative**, this version is not functional | [cb4ce9](https://github.com/AlbertProfe/next-flix-router/tree/cb4ce9bcfbb85c7da4ab0cf37f876b28514d98d2) |
 | --- | Jun 25, 2024 | poster not found | [b87829](https://github.com/AlbertProfe/next-flix-router/tree/b87829596aa29e69528957eca1a5ba3451695a04) |
 | v0.1 | Jun 24, 2024 | add mongodb, movies and add-movie | [ce2df8f](https://github.com/AlbertProfe/next-flix-router/tree/ce2df8fb49b6c20b90b1a8b3a08b928a80ac24db) |
 
