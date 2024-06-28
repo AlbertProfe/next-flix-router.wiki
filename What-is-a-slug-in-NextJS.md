@@ -103,3 +103,8 @@ const BlogPost = ({ postData }) => {
 
 export default BlogPost;
 ```
+## Example
+
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/43bfa10e-c660-484c-891b-14aa7c7ab5ca)
+
+by [Next.js App Router: Routing](https://medium.com/@kulsumansari4/next-js-app-router-routing-8d795dbe324c)
