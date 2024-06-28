@@ -50,14 +50,15 @@ NextJS:
     - add `movie` domain: `add-movie`
 5. libraries/communication: `mongodb.ts`
 
-**Final tree-folder**
+**Slug [id] tree-folder**
 
 ![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/563c6240-e1c5-4a9f-8aca-f7f956685077)
 
-**pages vs app router**
+**Final tree-folder**
 
-![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/72030628-4e19-4f4b-ab8b-1d202c5fde2d)
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/65e6d878-46a3-42bf-9e39-d7a598b32039)
 
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/4898b4a0-ed17-4a3a-87c6-a0ee224481c4)
 
 # NextJS Router
 
@@ -86,6 +87,14 @@ pages/
 ├─ app.js
 public/
 ```
+
+
+**pages vs app router**
+
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/72030628-4e19-4f4b-ab8b-1d202c5fde2d)
+
+
+
 
 ## Component-driven development
 
