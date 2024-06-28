@@ -1869,16 +1869,17 @@ export default function UpdateMovie({
 
 | Date | Commit Message | Commit code |
 |------|----------------|--------|
-| Jun 27, 2024 | feature movie detail at title search-movie | [e2f651e](https://github.com/AlbertProfe/next-flix-router/tree/e2f651eba03648bbd15887e6d8d1fd19ef448b8f) |
+| Jun 28, 2024 | feature update movie | [6c322a](https://github.com/AlbertProfe/next-flix-router/tree/6c322a766b34f578f898d6e004a6a3af62600247) |
+| Jun 27, 2024 | feature movie detail at title search-movie | [e2f651](https://github.com/AlbertProfe/next-flix-router/tree/e2f651eba03648bbd15887e6d8d1fd19ef448b8f) |
 | Jun 27, 2024 | feature delete movie | [e531a3](https://github.com/AlbertProfe/next-flix-router/tree/e531a3d1d7f23ddd9f92fd748b27e172af052d1d) |
-| Jun 27, 2024 | feature movie detail | [d403d207](https://github.com/AlbertProfe/next-flix-router/tree/d403d207b02080621d4acfd7e27c3735123cc827) |
+| Jun 27, 2024 | feature movie detail | [d403d2](https://github.com/AlbertProfe/next-flix-router/tree/d403d207b02080621d4acfd7e27c3735123cc827) |
 | Jun 26, 2024 | template for movie detail | -- |
-| Jun 26, 2024 | create link to detail movie | [7d79366](https://github.com/AlbertProfe/next-flix-router/tree/7d79366dbd45720e1e963d48bae2be81fa48ceb0) |
+| Jun 26, 2024 | create link to detail movie | [7d7936](https://github.com/AlbertProfe/next-flix-router/tree/7d79366dbd45720e1e963d48bae2be81fa48ceb0) |
 | Jun 26, 2024 | feature search by title | [ba5340](https://github.com/AlbertProfe/next-flix-router/tree/ba5340bb1297b87d6b7a01250a2b1793ac5a55e1) |
 | Jun 26, 2024 | pagination with movie interface | [a7fa9e](https://github.com/AlbertProfe/next-flix-router/tree/a7fa9eacb321bbc5ae31ea56663ba2c5228e0f7b) |
 | Jun 26, 2024 | search movie template | -- |
 | Jun 25, 2024 | pagesGroup by 10 page by 20 | [cb4ce9](https://github.com/AlbertProfe/next-flix-router/tree/cb4ce9bcfbb85c7da4ab0cf37f876b28514d98d2) |
-| Jun 25, 2024 | poster not found | [b878295](https://github.com/AlbertProfe/next-flix-router/tree/b87829596aa29e69528957eca1a5ba3451695a04) |
+| Jun 25, 2024 | poster not found | [b87829](https://github.com/AlbertProfe/next-flix-router/tree/b87829596aa29e69528957eca1a5ba3451695a04) |
 | Jun 24, 2024 | add mongodb, movies and add-movie | [ce2df8f](https://github.com/AlbertProfe/next-flix-router/tree/ce2df8fb49b6c20b90b1a8b3a08b928a80ac24db) |
 
 # Output
