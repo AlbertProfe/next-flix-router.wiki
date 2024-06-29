@@ -12,7 +12,7 @@ A **slug** is a part of a URL that is typically used to identify a particular pa
   - Use `getStaticProps` to fetch data based on the slug.
 
 > [!NOTE]
-> A **slug **is a string that can only include characters, numbers, dashes, and underscores. It is the part of a [URL](https://en.wikipedia.org/wiki/URL) that identifies a particular page on a website, in a human-friendly form.
+> A **slug** is a string that can only include characters, numbers, dashes, and underscores. It is the part of a [URL](https://en.wikipedia.org/wiki/URL) that identifies a particular page on a website, in a human-friendly form.
 
 ![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/78132626-7120-4ce1-8952-67e9a5bd2a50)
 ![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/2e1a7e1e-40a1-405e-84b6-d22f46b8a2fa)
