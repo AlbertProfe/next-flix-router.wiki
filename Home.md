@@ -191,8 +191,12 @@ export default function Page() {
 ```
 ![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/c0368a03-a6da-4fc8-b88d-d44161fbe331)
 
+
+**movie detail**
+
 ![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/404b741e-79b1-4d43-bdd7-2fd533a00937)
 
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/e9decbc1-6839-4a7a-8fb3-c9518f512756)
 
 
 # MockUp
