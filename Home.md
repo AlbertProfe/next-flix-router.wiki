@@ -171,6 +171,33 @@ The React components defined in special files of a route segment are rendered in
 - `not-found.js` (React error boundary)
 - `page.js` or nested `layout.js`
 
+## Dynamic Routes
+
+- [Dynamic Routes](https://nextjs.org/docs/pages/building-your-application/routing/dynamic-routes)
+- [What is a slug in NextJS](https://github.com/AlbertProfe/next-flix-router/wiki/What-is-a-slug-in-NextJS)
+
+When you don't know the exact segment names ahead of time and want to create routes from dynamic data, you can use `Dynamic Segments` that are filled in at request time or [prerendered](https://nextjs.org/docs/pages/building-your-application/data-fetching/get-static-paths) at build time.
+
+A `Dynamic Segment` can be created by wrapping a file or folder name in square brackets: `[segmentName]`.
+
+For example, `[id]` or `[slug].`
+
+`Dynamic Segments` can be accessed from [useRouter](https://nextjs.org/docs/pages/api-reference/functions/use-router).
+
+### Example
+
+```jsx
+import { useRouter } from 'next/router'
+ 
+export default function Page() {
+  const router = useRouter()
+  return <p>Post: {router.query.slug}</p>
+}
+```
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/c0368a03-a6da-4fc8-b88d-d44161fbe331)
+
+
+
 # MockUp
 
 **Home Page Mockup**
