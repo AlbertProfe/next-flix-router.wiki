@@ -87,9 +87,6 @@ When choosing between the **Pages Directory and the App Router**, it is crucial 
 3. **Complex routing scenarios**: If your application requires intricate routing scenarios like nested routes or dynamic routing based on external data, the App Router's programmability can be a significant advantage.
 
 
-
-
-
 ## Architecture
 
 Inside the `app/` folder is where you get access to all the new features of Next.js 13 .
@@ -114,8 +111,6 @@ public/
 **pages vs app router**
 
 ![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/72030628-4e19-4f4b-ab8b-1d202c5fde2d)
-
-
 
 
 ## Component-driven development
@@ -147,7 +142,7 @@ The skeleton of every application is routing.
 - **Subtree**: Part of a tree, starting at a new root (first) and ending at the leaves (last).
 - **Root**: The first node in a tree or subtree, such as a root layout.
 - **Leaf**: Nodes in a subtree with no children, such as the last segment in a URL path.
-- **URL Segment**: Part of the URL path delimited by slashes.
+- **URL Segment**: Part of the URL path is delimited by slashes.
 - **URL Path**: Part of the URL that comes after the domain (composed of segments).
 
 ![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/6c413c69-e49f-425f-8a5a-61597b98dee7)
@@ -158,7 +153,7 @@ Each folder in a route represents a route segment. Each route segment is mapped 
 
 ## File Conventions
 
-Next.js provides a set of special files to create UI with specific behavior in nested routes:
+Next.js provides a set of special files to create UI with specific behaviour in nested routes:
 
 ![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/609e94c9-cf9d-4ade-be6c-be41bff82bc9)
 
@@ -195,6 +190,8 @@ export default function Page() {
 }
 ```
 ![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/c0368a03-a6da-4fc8-b88d-d44161fbe331)
+
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/404b741e-79b1-4d43-bdd7-2fd533a00937)
 
 
 
