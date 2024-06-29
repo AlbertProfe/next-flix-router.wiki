@@ -14,6 +14,16 @@ A **slug** is a part of a URL that is typically used to identify a particular pa
 > [!NOTE]
 > A **slug **is a string that can only include characters, numbers, dashes, and underscores. It is the part of a [URL](https://en.wikipedia.org/wiki/URL) that identifies a particular page on a website, in a human-friendly form.
 
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/78132626-7120-4ce1-8952-67e9a5bd2a50)
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/2e1a7e1e-40a1-405e-84b6-d22f46b8a2fa)
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/d12e58f3-434d-4501-9a26-1f09e8094d5e)
+
+**Example**
+
+You should keep them simple, human-readable to help out with SEO. It appears at the end part of the URL after the backslash (“/”). For example, how-to-learn is the slug of the URL https://tapascript.io/blog/how-to-learn.
+
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/19db32b6-d6fb-4d70-a693-4544bb70d47e)
+
 
 ## Why Use Slugs?
 1. **Readability**: Slugs make URLs easy to read and understand. Instead of a complex string of characters, you have descriptive text.
@@ -108,3 +118,4 @@ export default BlogPost;
 ![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/43bfa10e-c660-484c-891b-14aa7c7ab5ca)
 
 by [Next.js App Router: Routing](https://medium.com/@kulsumansari4/next-js-app-router-routing-8d795dbe324c)
+by [Dynamic routes recipes from Next.js App Router](https://blog.greenroots.info/dynamic-routes-nextjs-app-router)
