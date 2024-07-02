@@ -45,7 +45,12 @@
 
 ![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/e9985716-ddce-4a56-97a6-c9c70c92a0d1)
 
+
+**Login the first user**
+
 ![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/3516fbbe-5492-490d-a458-184babb7e3ff)
+
+**Sign up the first user**
 
 ![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/46325295-d3a5-4e36-a4db-9b774c12852b)
 
@@ -53,12 +58,19 @@
 
 ![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/e5e7b7a1-641e-4e56-bf94-aafe0918183d)
 
+**No credentials**
+
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/deab38be-2974-4316-ade3-e5892887a496)
+
 ![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/9410ad5b-d457-425e-987e-348b3c9abcfa)
 
 ![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/50b35792-c397-404d-a506-c0f88b40b8c5)
 
+**Second user**
 
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/717558ae-0261-4f19-9d27-8d2344672e96)
 
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/17e175e1-ea0f-4596-854f-6b98b1ffb2a0)
 
 
 
