@@ -68,6 +68,8 @@
 
 **Second user**
 
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/33db880b-a785-49b2-83ab-ac60ba5fb30b)
+
 ![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/717558ae-0261-4f19-9d27-8d2344672e96)
 
 ![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/17e175e1-ea0f-4596-854f-6b98b1ffb2a0)
