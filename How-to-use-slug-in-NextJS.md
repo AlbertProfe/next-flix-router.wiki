@@ -1,6 +1,6 @@
-# What is a Slug in Next.js?
+# Slug in Next.js
 
-## Basic Concept of a Slug
+## What is a Slug in Next.js?
 
 A **slug** is a part of a URL that is typically used to identify a particular page or post on a website in a readable and SEO-friendly manner. For example, in the URL `https://example.com/blog/my-first-post`, the slug is `my-first-post`.
 
