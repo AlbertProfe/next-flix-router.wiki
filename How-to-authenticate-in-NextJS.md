@@ -190,6 +190,8 @@ This flow ensures a secure authentication process by leveraging server-side oper
 
 # Code
 
+- [commits on master](https://github.com/AlbertProfe/next-flix-router/commits/master/)
+
 | Date | Commit Message | Author | Commit Hash |
 |------|----------------|--------|-------------|
 | Jul 3, 2024 | [responsive movies, layout, sidebar toggle](https://github.com/AlbertProfe/next-flix-router/tree/cbbb118875c310d3bac118c0ff3aa68bfeed07a1) | albert | cbbb118 |
