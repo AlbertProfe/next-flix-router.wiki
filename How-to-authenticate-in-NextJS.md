@@ -150,21 +150,6 @@ The component renders a form with inputs for email and password, along with subm
 
 ## Authentication Flow
 
-The authentication flow in this project, specifically for login, proceeds as follows:
-
-1. The user navigates to the auth/page.tsx, which renders the AuthForm component.
-2. The user enters their credentials and submits the login form.
-3. The AuthForm component calls the login function from auth.ts (a server action).
-4. The login function in auth.ts connects to the MongoDB database using the client from lib/mongodb.ts.
-5. It queries the database to verify the user's credentials.
-6. If the credentials are valid, it generates a JWT token and sets it as an HTTP-only cookie.
-7. The server sends a success response back to the client.
-8. The AuthForm component receives the success response and updates its state.
-9. It then uses the Next.js router to redirect the authenticated user to the /movies page.
-
-This flow ensures a secure authentication process by leveraging server-side operations for sensitive tasks while providing a smooth user experience through client-side rendering and navigation.
-
-
 ```mermaid
 sequenceDiagram
     actor User
@@ -189,7 +174,19 @@ sequenceDiagram
     AuthForm->>NextRouter: Redirect to /movies
     NextRouter->>User: Display /movies page
 ```
+The authentication flow in this project, specifically for login, proceeds as follows:
 
+1. The user navigates to the auth/page.tsx, which renders the AuthForm component.
+2. The user enters their credentials and submits the login form.
+3. The AuthForm component calls the login function from auth.ts (a server action).
+4. The login function in auth.ts connects to the MongoDB database using the client from lib/mongodb.ts.
+5. It queries the database to verify the user's credentials.
+6. If the credentials are valid, it generates a JWT token and sets it as an HTTP-only cookie.
+7. The server sends a success response back to the client.
+8. The AuthForm component receives the success response and updates its state.
+9. It then uses the Next.js router to redirect the authenticated user to the /movies page.
+
+This flow ensures a secure authentication process by leveraging server-side operations for sensitive tasks while providing a smooth user experience through client-side rendering and navigation.
 
 # Code
 
