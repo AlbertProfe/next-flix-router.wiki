@@ -1,4 +1,4 @@
-# Next.js Atuh Movies DB-App
+# Next.js Auth Movies DB-App
 
 > [!NOTE]
 > MFlix is a comprehensive web application built using Next.js, designed to provide users with a seamless experience for browsing, searching, and managing a movie database. This project showcases the power and flexibility of Next.js, combined with modern web development practices and technologies.
