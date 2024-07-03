@@ -56,9 +56,12 @@ Advanced options allow you to define your routines to handle controlling what ac
 npm install next-auth
 ```
 
-![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/e857f4ef-67e5-4cef-96e1-d812b31ca86a)
+## Create new branch
+
 
 ![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/a59c3857-2ddd-4ec1-90a7-537ef43225a8)
+
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/e857f4ef-67e5-4cef-96e1-d812b31ca86a)
 
 ![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/34895747-7aee-48aa-bda6-02d8740fa816)
 
