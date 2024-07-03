@@ -3,6 +3,34 @@
 
 # Projec structure
 
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/464a13ea-6b84-487b-9a90-8aae4dec0bae)
+
+```js
+├── app
+│   ├── actions
+│   │   └── actions.ts
+│   ├── add-movie
+│   │   └── page.tsx
+│   ├── favicon.ico
+│   ├── globals.css
+│   ├── layout.tsx
+│   ├── movies
+│   │   ├── [id]
+│   │   │   ├── MovieDetail.tsx
+│   │   │   ├── page.tsx
+│   │   │   └── UpdateMovie.tsx
+│   │   ├── MoviesList.tsx
+│   │   └── page.tsx
+│   ├── page.tsx
+│   └── search-movie
+│       ├── MovieSearchResults.tsx
+│       └── page.tsx
+├── lib
+│   └── mongodb.ts
+└── types
+    └── Movie.ts
+
+```
 
 # Install & `next-auth` branch
 
