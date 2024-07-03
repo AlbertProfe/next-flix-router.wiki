@@ -68,7 +68,7 @@ MFlix boasts several notable features that make it a robust and user-friendly ap
 
 # Authentication in Next.js Project
 
-## auth.ts Explanation
+## auth.ts
 
 The auth.ts file is a crucial component of the server-side authentication system in this Next.js project. It utilizes Next.js server actions to handle user authentication securely. The file begins with the 'use server' directive, indicating that all functions within it are server actions.
 
@@ -80,7 +80,7 @@ The getUser function retrieves the JWT token from cookies, verifies it, and fetc
 
 By executing these operations on the server side, the system prevents client-side tampering and enhances security. The use of HTTP-only cookies protects against cross-site scripting (XSS) attacks, while JWT enables stateless authentication.
 
-## AuthForm.tsx Explanation
+## AuthForm.tsx
 
 AuthForm.tsx is a client-side React component that provides the user interface for authentication. It's marked with the 'use client' directive, indicating it's a client component.
 
