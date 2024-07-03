@@ -15,6 +15,7 @@ It is designed from the ground up to support Next.js and Serverless.
 - Supports both JSON Web Tokens and database sessions
 - Designed for Serverless but runs anywhere (AWS Lambda, Docker, Heroku, etc…)
 
+
 - [Getting Started](https://next-auth.js.org/getting-started/example)
 
 # Project structure
