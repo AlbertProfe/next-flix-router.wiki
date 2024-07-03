@@ -108,6 +108,32 @@ The authentication flow in this project, specifically for login, proceeds as fol
 
 This flow ensures a secure authentication process by leveraging server-side operations for sensitive tasks while providing a smooth user experience through client-side rendering and navigation.
 
+
+```mermaid
+sequenceDiagram
+    actor User
+    participant AuthPage as auth/page.tsx
+    participant AuthForm as AuthForm Component
+    participant AuthAction as auth.ts (Server Action)
+    participant MongoDB
+    participant JWT
+    participant NextRouter as Next.js Router
+
+    User->>AuthPage: Navigate to /auth
+    AuthPage->>AuthForm: Render
+    User->>AuthForm: Enter credentials and submit
+    AuthForm->>AuthAction: Call login function
+    AuthAction->>MongoDB: Query user credentials
+    MongoDB-->>AuthAction: Return user data
+    AuthAction->>JWT: Generate token
+    JWT-->>AuthAction: Return JWT
+    AuthAction->>AuthAction: Set HTTP-only cookie
+    AuthAction-->>AuthForm: Send success response
+    AuthForm->>AuthForm: Update state
+    AuthForm->>NextRouter: Redirect to /movies
+    NextRouter->>User: Display /movies page
+```
+
 # Project structure
 
 ```js
@@ -148,7 +174,12 @@ This flow ensures a secure authentication process by leveraging server-side oper
 
 # Code
 
-
+| Date | Commit Message | Author | Commit Hash |
+|------|----------------|--------|-------------|
+| Jul 3, 2024 | [responsive movies, layout, sidebar toggle](https://github.com/AlbertProfe/next-flix-router/tree/cbbb118875c310d3bac118c0ff3aa68bfeed07a1) | albert | cbbb118 |
+| Jul 3, 2024 | [token and cookies polish](https://github.com/AlbertProfe/next-flix-router/tree/5e17610d4363c15d514580731caa93a72168e5f2) | albert | 5e17610 |
+| Jul 2, 2024 | [log out private routes except /home](https://github.com/AlbertProfe/next-flix-router/tree/98f8b3b7b7792718f13c4e0993cb9177e30931a2) | albert | 98f8b3b |
+| Jul 2, 2024 | [sign up and login to /home](https://github.com/AlbertProfe/next-flix-router/tree/9fdd72df919e4bae3b1de9e10abeca6e85c66699) | albert | 9fdd72d |
 
 # Output
 
