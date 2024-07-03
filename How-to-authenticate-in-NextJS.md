@@ -82,7 +82,8 @@
 
 **cookies**
 
-![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/e6374047-c6d9-4d82-9191-92d83a95444f)
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/08d8bb08-bc26-46fc-a2e5-cf3930a5f079)
+
 
 ![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/201448bf-caf5-442a-b57e-ba196eb2bb49)
 
