@@ -70,81 +70,43 @@ MFlix boasts several notable features that make it a robust and user-friendly ap
 
 ## auth.ts Explanation
 
-The `auth.ts` file contains server-side authentication logic using Next.js server actions. Here's a breakdown of its functionality:
+The auth.ts file is a crucial component of the server-side authentication system in this Next.js project. It utilizes Next.js server actions to handle user authentication securely. The file begins with the 'use server' directive, indicating that all functions within it are server actions.
 
-1. Server Action Declaration:
-  - The 'use server' directive at the top indicates these are server actions.
+The file imports necessary modules for database operations (MongoDB client), JSON Web Token (JWT) handling, and cookie management. It also imports user type definitions for type safety.
 
-2. Imports:
-  - MongoDB client for database operations
-  - JWT libraries for token handling
-  - Next.js cookies API for managing HTTP-only cookies
-  - User type definition
+The signup function checks if a user already exists in the database. If not, it creates a new user, generates a JWT token, and sets it as an HTTP-only cookie. The login function verifies user credentials against the database, creates a JWT token upon successful authentication, and sets it as a secure, HTTP-only cookie. The logout function simply removes the authentication cookies.
 
-3. JWT Secret:
-  - Encodes the JWT secret from environment variables for secure token signing
+The getUser function retrieves the JWT token from cookies, verifies it, and fetches the corresponding user data from the database. This function is useful for maintaining user sessions and accessing user information throughout the application.
 
-4. Signup Function:
-  - Checks if user exists
-  - Creates new user in database
-  - Generates JWT token
-  - Sets HTTP-only cookie with token
-
-5. Login Function:
-  - Verifies user credentials
-  - Generates JWT token using jose library
-  - Sets secure HTTP-only cookie with token
-
-6. Logout Function:
-  - Removes authentication cookies
-
-7. getUser Function:
-  - Retrieves and verifies JWT token from cookies
-  - Fetches user data from database based on token
-
-Key Security Features:
-- Server-side execution prevents client-side tampering
-- HTTP-only cookies protect against XSS attacks
-- JWT for stateless authentication
-- Database checks for user existence and credential validation
+By executing these operations on the server side, the system prevents client-side tampering and enhances security. The use of HTTP-only cookies protects against cross-site scripting (XSS) attacks, while JWT enables stateless authentication.
 
 ## AuthForm.tsx Explanation
 
-The `AuthForm.tsx` file is a client-side React component for handling user authentication. Here's how it works:
+AuthForm.tsx is a client-side React component that provides the user interface for authentication. It's marked with the 'use client' directive, indicating it's a client component.
 
-1. Client Component:
-  - 'use client' directive indicates it's a client-side component
+The component uses React hooks to manage form state, including email, password, and error messages. It can toggle between login and signup modes, providing a versatile interface for user authentication.
 
-2. State Management:
-  - Uses React hooks to manage form state (email, password, errors)
-  - Tracks authentication status
+When the form is submitted, it prevents the default form submission behavior and calls the appropriate server action (login or signup) based on the current mode. It then handles the response, updating the authentication status and providing user feedback.
 
-3. Form Modes:
-  - Toggles between login and signup modes
+Upon successful login, the component sets the authentication status in session storage and uses the Next.js router to redirect the user to the movies page. In case of authentication failures, it displays error messages to guide the user.
 
-4. Form Submission:
-  - Prevents default form submission
-  - Calls appropriate server action (login or signup)
-  - Handles success and error cases
+The component renders a form with inputs for email and password, along with submission and mode-toggle buttons. This creates a responsive and user-friendly interface for the authentication process.
 
-5. Authentication Flow:
-  - On successful login, sets authentication status in session storage
-  - Uses Next.js router to redirect authenticated users
+## Authentication Flow
 
-6. Error Handling:
-  - Displays error messages for failed authentication attempts
+The authentication flow in this project, specifically for login, proceeds as follows:
 
-7. UI Rendering:
-  - Renders form inputs for email and password
-  - Provides buttons for submission and toggling between login/signup modes
+1. The user navigates to the auth/page.tsx, which renders the AuthForm component.
+2. The user enters their credentials and submits the login form.
+3. The AuthForm component calls the login function from auth.ts (a server action).
+4. The login function in auth.ts connects to the MongoDB database using the client from lib/mongodb.ts.
+5. It queries the database to verify the user's credentials.
+6. If the credentials are valid, it generates a JWT token and sets it as an HTTP-only cookie.
+7. The server sends a success response back to the client.
+8. The AuthForm component receives the success response and updates its state.
+9. It then uses the Next.js router to redirect the authenticated user to the /movies page.
 
-Key Features:
-- Client-side form handling and validation
-- Integration with server actions for authentication
-- Dynamic UI based on authentication state
-- Error messaging for user feedback
-
-This setup creates a secure, user-friendly authentication system by combining server-side actions for sensitive operations with a responsive client-side interface.
+This flow ensures a secure authentication process by leveraging server-side operations for sensitive tasks while providing a smooth user experience through client-side rendering and navigation.
 
 # Project structure
 
