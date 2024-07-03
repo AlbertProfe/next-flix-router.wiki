@@ -74,6 +74,20 @@
 
 ![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/17e175e1-ea0f-4596-854f-6b98b1ffb2a0)
 
+**sessionStorage**
+
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/1c918c91-6958-4093-921a-6ad9fa6e4010)
+
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/ff7b1dc0-df16-4a68-b2c2-8509d7e4b169)
+
+**cookies**
+
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/e6374047-c6d9-4d82-9191-92d83a95444f)
+
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/201448bf-caf5-442a-b57e-ba196eb2bb49)
+
+
+
 
 
 
