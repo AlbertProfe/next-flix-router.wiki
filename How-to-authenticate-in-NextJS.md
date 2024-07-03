@@ -73,6 +73,46 @@ MFlix boasts several notable features that make it a robust and user-friendly ap
 
 8. **Modular Architecture**: The project's structure promotes a modular approach, making it easier to maintain, scale, and extend the application's functionality over time.
 
+
+
+# Project structure
+
+```js
+├── app
+│   ├── actions
+│   │   ├── actions.ts
+│   │   └── auth.ts
+│   ├── add-movie
+│   │   └── page.tsx
+│   ├── auth
+│   │   └── page.tsx
+│   ├── favicon.ico
+│   ├── globals.css
+│   ├── layout.tsx
+│   ├── movies
+│   │   ├── [id]
+│   │   │   ├── MovieDetail.tsx
+│   │   │   ├── page.tsx
+│   │   │   └── UpdateMovie.tsx
+│   │   ├── MoviesList.tsx
+│   │   └── page.tsx
+│   ├── page.tsx
+│   └── search-movie
+│       ├── MovieSearchResults.tsx
+│       └── page.tsx
+├── components
+│   ├── AuthForm.tsx
+│   ├── LogoutButton.tsx
+│   └── SidebarToggle.tsx
+├── lib
+│   └── mongodb.ts
+├── middleware.ts
+└── types
+    ├── Movie.ts
+    └── User.ts
+
+```
+
 # Authentication in Next.js Project
 
 - [Authentication](https://nextjs.org/docs/app/building-your-application/authentication)
@@ -150,43 +190,6 @@ sequenceDiagram
     NextRouter->>User: Display /movies page
 ```
 
-# Project structure
-
-```js
-├── app
-│   ├── actions
-│   │   ├── actions.ts
-│   │   └── auth.ts
-│   ├── add-movie
-│   │   └── page.tsx
-│   ├── auth
-│   │   └── page.tsx
-│   ├── favicon.ico
-│   ├── globals.css
-│   ├── layout.tsx
-│   ├── movies
-│   │   ├── [id]
-│   │   │   ├── MovieDetail.tsx
-│   │   │   ├── page.tsx
-│   │   │   └── UpdateMovie.tsx
-│   │   ├── MoviesList.tsx
-│   │   └── page.tsx
-│   ├── page.tsx
-│   └── search-movie
-│       ├── MovieSearchResults.tsx
-│       └── page.tsx
-├── components
-│   ├── AuthForm.tsx
-│   ├── LogoutButton.tsx
-│   └── SidebarToggle.tsx
-├── lib
-│   └── mongodb.ts
-├── middleware.ts
-└── types
-    ├── Movie.ts
-    └── User.ts
-
-```
 
 # Code
 
