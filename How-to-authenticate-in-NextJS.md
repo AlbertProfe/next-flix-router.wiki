@@ -1,12 +1,19 @@
 # Next.js Auth Movies DB-App
 
 > [!NOTE]
-> MFlix is a comprehensive web application built using Next.js, designed to provide users with a seamless experience for browsing, searching, and managing a movie database. This project showcases the power and flexibility of Next.js, combined with modern web development practices and technologies.
+> MFlix is a comprehensive web application built using Next.js, designed to provide users with a seamless experience for browsing, searching, and managing a movie database. This project showcases the power and flexibility of Next.js, combined with modern web development practices and technologies (`app/router`).
 
 
-MFlix demonstrates a comprehensive implementation of a full-stack web application using Next.js. It showcases best practices in modern web development, including responsive design, server-side rendering, API integration, and database management. The use of TypeScript and a well-organized project structure ensures that the application is not only functional but also maintainable and scalable.
+It showcases best practices in modern web development, including:
 
-This project serves as an excellent example for developers looking to build robust, feature-rich web applications using Next.js and associated technologies. It highlights the framework's capabilities in creating performant, SEO-friendly, and user-centric web applications.
+- responsive design,
+- server-side rendering,
+- server actions,
+- and database management.
+
+Using `TypeScript` and `interfaces` and a well-organized project structure ensures that the application is functional but also maintainable, and scalable.
+
+This project is an excellent example of building **robust, feature-rich web applications using Next.js and associated technologies.** It highlights the framework's capabilities in creating performant, **SEO-friendly**, and user-centric web applications.
 
 ## Project Structure and Key Components
 
@@ -68,9 +75,15 @@ MFlix boasts several notable features that make it a robust and user-friendly ap
 
 # Authentication in Next.js Project
 
+- [Authentication](https://nextjs.org/docs/app/building-your-application/authentication)
+- [Middleware](https://nextjs.org/docs/app/building-your-application/routing/middleware)
+
 ## auth.ts
 
 The auth.ts file is a crucial component of the server-side authentication system in this Next.js project. It utilizes Next.js server actions to handle user authentication securely. The file begins with the 'use server' directive, indicating that all functions within it are server actions.
+
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/cf25bd9d-7a06-45af-88b9-12e9b4f9c767)
+
 
 The file imports necessary modules for database operations (MongoDB client), JSON Web Token (JWT) handling, and cookie management. It also imports user type definitions for type safety.
 
@@ -83,6 +96,9 @@ By executing these operations on the server side, the system prevents client-sid
 ## AuthForm.tsx
 
 AuthForm.tsx is a client-side React component that provides the user interface for authentication. It's marked with the 'use client' directive, indicating it's a client component.
+
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/5b6a7545-5afc-4ea9-be74-dec18cd4e909)
+
 
 The component uses React hooks to manage form state, including email, password, and error messages. It can toggle between login and signup modes, providing a versatile interface for user authentication.
 
