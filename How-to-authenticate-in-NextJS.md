@@ -73,6 +73,14 @@ MFlix boasts several notable features that make it a robust and user-friendly ap
 
 8. **Modular Architecture**: The project's structure promotes a modular approach, making it easier to maintain, scale, and extend the application's functionality over time.
 
+# Install
+
+```js
+npm install MongoDB
+npm install jsonwebtoken
+npm install --save-dev @types/jsonwebtoken
+npm install jose
+```
 
 
 # Project structure
