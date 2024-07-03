@@ -1,6 +1,7 @@
 # NextAuth Movies DB-App
 
-- [Getting Started](https://next-auth.js.org/getting-started/example)
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/f1fd82e7-132b-478a-bf1a-45ddcaaef7ac)
+
 
 `NextAuth.js` is a complete open-source authentication solution for [Next.js](http://nextjs.org/) applications.
 
@@ -13,6 +14,8 @@ It is designed from the ground up to support Next.js and Serverless.
 - Supports stateless authentication with [any backend](https://authjs.dev/getting-started/database) (Active Directory, LDAP, etc)
 - Supports both JSON Web Tokens and database sessions
 - Designed for Serverless but runs anywhere (AWS Lambda, Docker, Heroku, etc…)
+
+- [Getting Started](https://next-auth.js.org/getting-started/example)
 
 # Project structure
 
