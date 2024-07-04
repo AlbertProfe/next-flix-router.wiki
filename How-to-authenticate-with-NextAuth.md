@@ -192,18 +192,25 @@ sequenceDiagram
 > [!NOTE]
 > This function provides a **secure and customizable authentication system for the Next.js application**, leveraging `MongoDB` for storing user data and `NextAuth.js` for handling the **authentication process**.
 
-The function sets up authentication options for a Next.js application using the NextAuth.js library. 
+The function sets up authentication options for a `Next.js` application using the **NextAuth.js library**. 
 
-The main part of the code is the `authOptions` object, which contains the configuration settings for the authentication process. It specifies the adapter, providers, callbacks, session settings, and pages. In this case, the MongoDBAdapter is used to interact with a MongoDB database for storing user information.
+The main part of the code is the `authOptions` object, which contains the **configuration settings for the authentication process**. It specifies the adapter, providers, callbacks, session settings, and pages.
 
-The `CredentialsProvider` is configured to handle authentication using email and password credentials. It includes fields for email, password, and a boolean flag to differentiate between login and sign-up. The authorisation function of the CredentialsProvider is defined to verify user credentials and create new users.
+In this case, the `MongoDBAdapter` interacts with a **MongoDB database** for storing user information.
+
+The `CredentialsProvider` is configured to handle authentication using email and password credentials. It includes fields for email, password, and a boolean **flag** to differentiate between login and sign-up. The authorisation function of the `CredentialsProvider` is defined to verify user credentials and create new users.
 
 ![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/c9bc0147-1e83-436a-a2a6-23d2b91867f1)
 
+### Session & token
 
-The code also includes callbacks to modify the JWT token and session object. These callbacks add the user ID to the token and session object, respectively. The session strategy is set to "jwt", which means that session information will be stored in the JWT token instead of a database.
+The code also includes `callbacks` to modify the `JWT token` and `session object`. These `callbacks` add the user ID to the token and session object, respectively.
 
-The sign-in page is specified as /auth, and the NEXTAUTH_SECRET environment variable is used as a secret for signing and encrypting tokens. Finally, the NextAuth function is called with the authOptions object to set up the authentication routes and middleware for the application.
+The `session` strategy is set to "jwt", which means that session information will be stored in the **JWT token** instead of a database.
+
+The `sign-in` page is specified as `/auth`, and the `NEXTAUTH_SECRET` environment variable is used as a secret for signing and encrypting tokens.
+
+Finally, the `NextAuth` function is called with the authOptions object to set up the authentication routes and `middleware` for the application.
 
 ## auth/page.tsx
 
@@ -223,7 +230,7 @@ If the authentication is successful, the user is redirected to the `/movies` pag
 
 The page also includes a **toggle button** that allows the user to switch between the login and sign-up forms: by updating the `isLogin` state variable.
 
-The use of the `use client` **directive** at the top of the file indicates that this component is a client-side component, which means that it will be rendered on the client-side rather than the server-side. 
+`use client` **directive** at the top of the file indicates that this component is a client-side component, it will be rendered on the client-side rather than the server-side. 
 
 ## middleware.ts
 
