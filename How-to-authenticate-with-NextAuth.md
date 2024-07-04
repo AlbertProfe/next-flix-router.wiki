@@ -73,8 +73,11 @@ npm install next-auth
 
 | Date | Commit Message | Author | Commit Hash |
 |------|----------------|--------|-------------|
-| Jul 4, 2024 | private and public routes | albert | ab1e1d2 |
+| Jul 4, 2024 | [private and public routes](https://github.com/AlbertProfe/next-flix-router/tree/ab1e1d259e495b0e0eb819adb2a4e7384a2fe322) | albert | ab1e1d2 |
 | Jul 4, 2024 | ClientWrapper manage session at client side | albert | 62ad6a4 |
 | Jul 4, 2024 | login and sign up | albert | 6c47a27 |
-| Jul 3, 2024 | [template next-auth router, middleware](https://github.com/AlbertProfe/next-flix-router/tree/4432512923f62f6cdc7136a1a8abc355309d8cab) | albert | 44325129 |
+| Jul 3, 2024 | [template next-auth router, middleware](https://github.com/AlbertProfe/next-flix-router/tree/4432512923f62f6cdc7136a1a8abc355309d8cab) | albert | 4432512 |
+
+
+
 # Output
