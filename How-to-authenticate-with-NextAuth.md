@@ -198,7 +198,7 @@ The main part of the code is the `authOptions` object, which contains the **conf
 
 In this case, the `MongoDBAdapter` interacts with a **MongoDB database** for storing user information.
 
-The `CredentialsProvider` is configured to handle authentication using email and password credentials. It includes fields for email, password, and a boolean **flag** to differentiate between login and sign-up. The authorisation function of the `CredentialsProvider` is defined to verify [user credentials and create new users](https://next-auth.js.org/providers/credentials).
+The `CredentialsProvider` is configured to handle authentication using email and password [credentials](https://next-auth.js.org/configuration/providers/credentials). It includes fields for email, password, and a boolean **flag** to differentiate between login and sign-up. The authorisation function of the `CredentialsProvider` is defined to verify [user credentials and create new users](https://next-auth.js.org/providers/credentials).
 
 ![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/c9bc0147-1e83-436a-a2a6-23d2b91867f1)
 
