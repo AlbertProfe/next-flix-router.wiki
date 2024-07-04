@@ -1,4 +1,4 @@
-# NextAuth Movies DB-App
+# NextAuth v4 Movies DB-App
 
 ![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/f1fd82e7-132b-478a-bf1a-45ddcaaef7ac)
 
