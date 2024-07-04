@@ -190,6 +190,16 @@ sequenceDiagram
 
 ## route.ts
 
+### What is [...nextauth]
+
+The [...nextauth] file in Next.js is a dynamic API route to handle various authentication-related requests. It acts as a **catch-all route that can handle different HTTP methods** (GET, POST, etc.) and paths related to authentication.
+
+- The square brackets `[...]` indicate a dynamic route segment, and `nextauth` is the route name.
+- The three dots `(...)` in the file name `[...nextauth]` is a syntax used for dynamic route segments in Next.js. It's known as the "catch-all" route pattern.
+- When a request is made to any path starting with `/api/auth/`: `/api/auth/signin`, `/api/auth/callback`, `/api/auth/session`, etc.
+
+### Component
+
 `src/app/api/auth/[...nextauth]/route.ts`
 
 > [!NOTE]
