@@ -216,6 +216,17 @@ The page also includes a **toggle button** that allows the user to switch betwee
 
 The use of the `use client` **directive** at the top of the file indicates that this component is a client-side component, which means that it will be rendered on the client-side rather than the server-side. 
 
+## middleware.ts
+
+`src/middleware.ts`
+
+This `middleware` function **checks if the requested path is public (root or auth page) and verifies the user's authentication token using the `getToken` function from NextAuth.js**. If the path is not public and the user is not authenticated (no token), the middleware redirects the user to the `/auth` page.
+
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/86149c8c-0927-4003-affc-aa70443bff1c)
+
+The `config` object specifies that this middleware should be applied to all routes except those starting with `/api`, `/_next/static`, `/_next/image`, or `/favicon.ico`. This ensures that authenticated users can access protected routes while unauthenticated users are redirected to the login page.
+
+
 
 
 # Output
