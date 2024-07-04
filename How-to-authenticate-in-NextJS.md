@@ -156,6 +156,24 @@ Upon successful login, the component sets the authentication status in session s
 
 The component renders a form with inputs for email and password, along with submission and mode-toggle buttons. This creates a responsive and user-friendly interface for the authentication process.
 
+## Middleware.ts
+
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/769b7728-978b-4d7b-b0fd-2e154459f0b3)
+
+> [!note]
+> The middleware code plays a crucial role in the authentication flow of a Next.js application. **It ensures that only authenticated users can access protected routes**, while allowing unauthenticated users to access the home page and authentication-related routes. The middleware achieves this **by verifying the JSON Web Token (JWT)** included in the request `cookies`.
+
+At the heart of the middleware is the `middleware` function, **which is executed for every incoming request that matches the specified matcher configuration.** The function first checks the pathname of the request. If the pathname is the root URL (`/`) or starts with `/auth`, the middleware allows access to those routes without requiring authentication. This ensures that users can access the home page and authentication-related routes (such as login and signup pages) without any restrictions.
+
+For all other routes, the middleware checks for the presence of a `token` in the request cookies. If no token is found, it redirects the user to the `/auth` page, indicating that authentication is required to access the requested resource. If a token is found, the middleware proceeds to verify its validity using the `jwtVerify` function from the `jose` library.
+
+The `jwtVerify` function takes the token and a secret key (`JWT_SECRET`) as parameters. The secret key is used to verify the integrity and authenticity of the token. If the token is valid, it means that the user has a valid session and is authorized to access the requested resource. In such cases, the middleware allows access to the route by returning `NextResponse.next()`.
+
+However, if an error occurs during token verification, the middleware logs the error and redirects the user to the `/auth` page. This ensures that any invalid or expired tokens are handled appropriately, preventing unauthorized access to protected routes.
+
+The middleware's configuration is defined using the `config` object, which specifies the routes to which the middleware should apply. In this case, the middleware applies to all routes except `/api`, `/_next/static`, `/_next/image`, and `favicon.ico`. This configuration ensures that the middleware is executed for all relevant routes while excluding specific routes that may not require authentication or have different handling mechanisms.
+
+
 ## Authentication Flow
 
 ```mermaid
