@@ -167,7 +167,11 @@ sequenceDiagram
 | Jul 4, 2024 | [login and sign up](https://github.com/AlbertProfe/next-flix-router/tree/6c47a27492ac8651ea89c9c3ef3c613c6b4ede41) | albert | 6c47a27 |
 | Jul 3, 2024 | [template next-auth router, middleware](https://github.com/AlbertProfe/next-flix-router/tree/4432512923f62f6cdc7136a1a8abc355309d8cab) | albert | 4432512 |
 
+## Server and client sides
 
+![IMAGE-000810](https://github.com/AlbertProfe/next-flix-router/assets/20115148/a6149e1f-a820-4825-9e14-cad2a6ebca74)
+
+The layout component in this Next.js application is server-side rendered to improve initial load performance, optimize SEO, and provide a consistent user experience, while components like AuthButton are client-side rendered to enable interactivity, reduce server load, and enhance perceived performance. This separation of server-side and client-side rendering is a common and recommended approach in Next.js applications, as it allows for optimized performance and better separation of concerns between the server and client-side responsibilities.
 
 # Output
 
