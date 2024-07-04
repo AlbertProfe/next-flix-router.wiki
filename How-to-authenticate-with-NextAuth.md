@@ -171,10 +171,28 @@ sequenceDiagram
 
 ![IMAGE-000810](https://github.com/AlbertProfe/next-flix-router/assets/20115148/a6149e1f-a820-4825-9e14-cad2a6ebca74)
 
-> [NOTE]
+> [!NOTE]
 > The **layout component** in this Next.js application is server-side rendered to improve initial load performance, optimize SEO, and provide a consistent user experience, while components like `AuthButton` are **client-side rendered to enable interactivity**, reduce server load, and enhance perceived performance.
 >
 > This separation of server-side and client-side rendering is a common and recommended approach in Next.js applications, as it allows for optimized performance and better separation of concerns between the server and client-side responsibilities.
+
+## route.ts
+
+`src/app/api/auth/[...nextauth]/route.ts`
+
+> [!NOTE]
+> The purpose of this code is to provide a **secure and customizable authentication system for the Next.js application**, leveraging `MongoDB` for storing user data and `NextAuth.js` for handling the **authentication process**.
+
+The function sets up authentication options for a Next.js application using the NextAuth.js library. 
+
+The main part of the code is the `authOptions` object, which contains the configuration settings for the authentication process. It specifies the adapter, providers, callbacks, session settings, and pages. In this case, the MongoDBAdapter is used to interact with a MongoDB database for storing user information.
+
+The `CredentialsProvider` is configured to handle authentication using email and password credentials. It includes fields for email, password, and a boolean flag to differentiate between login and sign-up. The authorisation function of the CredentialsProvider is defined to verify user credentials and create new users.
+
+The code also includes callbacks to modify the JWT token and session object. These callbacks add the user ID to the token and session object, respectively. The session strategy is set to "jwt", which means that session information will be stored in the JWT token instead of a database.
+
+The sign-in page is specified as /auth, and the NEXTAUTH_SECRET environment variable is used as a secret for signing and encrypting tokens. Finally, the NextAuth function is called with the authOptions object to set up the authentication routes and middleware for the application.
+
 
 # Output
 
