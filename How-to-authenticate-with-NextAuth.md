@@ -50,6 +50,48 @@ Advanced options allow you to define your routines to handle controlling what ac
 
 ```
 
+### Final project structure
+
+```
+├── app
+│   ├── actions
+│   │   └── actions.ts
+│   ├── add-movie
+│   │   └── page.tsx
+│   ├── api
+│   │   └── auth
+│   │       └── [...nextauth]
+│   │           └── route.ts
+│   ├── auth
+│   │   └── page.tsx
+│   ├── favicon.ico
+│   ├── globals.css
+│   ├── layout.tsx
+│   ├── movies
+│   │   ├── [id]
+│   │   │   ├── MovieDetail.tsx
+│   │   │   ├── page.tsx
+│   │   │   └── UpdateMovie.tsx
+│   │   ├── MoviesList.tsx
+│   │   └── page.tsx
+│   ├── page.tsx
+│   └── search-movie
+│       ├── MovieSearchResults.tsx
+│       └── page.tsx
+├── components
+│   ├── AuthButton.tsx
+│   ├── ClientWrapper.tsx
+│   ├── LogoutButton.tsx
+│   └── SidebarToggle.tsx
+├── lib
+│   └── mongodb.ts
+├── middleware.ts
+└── types
+    ├── Movie.ts
+    └── User.ts
+
+```
+
 # Install & `next-auth` branch
 
 ```js
