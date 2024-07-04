@@ -137,7 +137,38 @@ This branching strategy allows for parallel development, where we can experiment
 
 # Authentication Flow
 
-Flow explanation:
+## General case
+
+**Authentication Components**
+
+1. `auth/page.tsx`: This is the main authentication page that **provides a form for users to log in or sign up**. It handles the user input and triggers the NextAuth authentication process.
+1. `layout.tsx`: This component includes the **buttons and triggers for authentication-related actions**, such as logging in, signing up, and logging out. It interacts with the authentication state managed by the NextAuth API.
+1. `[...nextauth]/route.ts`: This is the **NextAuth API route that handles the authentication logic,** including verifying user **credentials**, creating new users, and managing session information.
+1. `middleware.ts`: This middleware checks the user authentication and enforces **access control to protected routes**. It redirects unauthenticated users to the login page.
+
+```mermaid
+sequenceDiagram
+    participant AuthPage as auth/page.tsx
+    participant NextAuthAPI as [...nextauth]/route.ts
+    participant Middleware as middleware.ts
+    participant Layout as layout.tsx
+
+    AuthPage->>NextAuthAPI: Calls NextAuth signIn/signOut<br> (after user click button)
+    NextAuthAPI->>NextAuthAPI: authorize(credentials)
+    NextAuthAPI-->>AuthPage: Returns session
+    AuthPage->>Middleware: Redirects to /movies </br> ClientWrapper for Server/Client side
+
+    Middleware->>Layout: Checks authentication
+    Layout->>NextAuthAPI: Manages session
+
+    Layout->>NextAuthAPI: Triggers authentication actions
+    NextAuthAPI-->>Layout: Updates session
+    Layout->>AuthPage: Provides authentication state
+```
+
+## Implementation
+
+Flow explanation `movies`/`search-movie`:
 
 1. The user starts at the '/auth' page (app/auth/page.tsx).
 1. When they submit login credentials, it triggers the NextAuth signIn function.
@@ -169,6 +200,7 @@ sequenceDiagram
     MoviesList->>MoviesList: Fetches and displays movies
     User->>MoviesPage: Views movies
 ```
+
 
 # Code
 
