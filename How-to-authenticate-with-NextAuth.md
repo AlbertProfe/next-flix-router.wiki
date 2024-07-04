@@ -100,10 +100,8 @@ npm install next-auth
 
 ## Create new branch
 
-## Commit Summary
 
-
-In the previous commit, we decided to create a new branch called "auth-next" to develop a new approach for authenticating the application.
+In the previous commit, we created a new branch called "auth-next" to develop a new approach for authenticating the application.
 
 The main reasons for this change are:
 
