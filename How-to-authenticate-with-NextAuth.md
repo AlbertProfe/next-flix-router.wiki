@@ -111,6 +111,42 @@ npm install next-auth
 
 ![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/00dd20bc-a267-4af3-9ace-0cd698f9997f)
 
+
+# Authentication Flow
+
+Flow explanation:
+
+1. The user starts at the '/auth' page (app/auth/page.tsx).
+2. When they submit login credentials, it triggers the signIn action in app/actions/actions.ts.
+3. This action communicates with the NextAuth API route (app/api/auth/[...nextauth]/route.ts).
+4. If authentication is successful, the user is redirected to the '/movies' page (app/movies/page.tsx).
+5. The ClientWrapper component (components/ClientWrapper.tsx) manages the client-side session.
+6. The MoviesList component (app/movies/MoviesList.tsx) fetches and displays the movies.
+7. The user can navigate to other protected routes like add-movie or search-movie.
+
+```mermaid
+
+sequenceDiagram
+    participant User
+    participant AuthPage as app/auth/page.tsx
+    participant Actions as app/actions/actions.ts
+    participant NextAuthAPI as app/api/auth/[...nextauth]/route.ts
+    participant ClientWrapper as components/ClientWrapper.tsx
+    participant MoviesPage as app/movies/page.tsx
+    participant MoviesList as app/movies/MoviesList.tsx
+
+    User->>AuthPage: Enters credentials
+    AuthPage->>Actions: Calls signIn action
+    Actions->>NextAuthAPI: Authenticates
+    NextAuthAPI-->>Actions: Returns session
+    Actions-->>AuthPage: Authentication result
+    AuthPage->>MoviesPage: Redirects on success
+    MoviesPage->>ClientWrapper: Renders with session
+    ClientWrapper->>MoviesList: Passes session
+    MoviesList->>MoviesList: Fetches and displays movies
+    User->>MoviesPage: Views movies
+```
+
 # Code
 
 | Date | Commit Message | Author | Commit Hash |
