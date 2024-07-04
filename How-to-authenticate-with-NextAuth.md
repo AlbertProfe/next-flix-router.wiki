@@ -200,6 +200,7 @@ sequenceDiagram
     MoviesList->>MoviesList: Fetches and displays movies
     User->>MoviesPage: Views movies
 ```
+![2024-07-04_18-16](https://github.com/AlbertProfe/next-flix-router/assets/20115148/5b704671-887f-4ff4-99f6-8382909ffa2b)
 
 
 # Code
