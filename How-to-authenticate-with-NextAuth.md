@@ -120,7 +120,16 @@ This branching strategy allows for parallel development, where we can experiment
 
 ![IMAGE-000805](https://github.com/AlbertProfe/next-flix-router/assets/20115148/3da94339-b97e-4c09-a1c4-9fe0fa4697cd)
 
+
+## Git Graph
+
+**init state**
+
 ![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/00dd20bc-a267-4af3-9ace-0cd698f9997f)
+
+**ending state**
+
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/7ef9506e-db99-4952-9daf-d501869416da)
 
 
 # Authentication Flow
