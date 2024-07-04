@@ -121,7 +121,7 @@ This branching strategy allows for parallel development, where we can experiment
 ![IMAGE-000805](https://github.com/AlbertProfe/next-flix-router/assets/20115148/3da94339-b97e-4c09-a1c4-9fe0fa4697cd)
 
 
-## Git Graph
+## Git Graph evolution
 
 **init state**
 
