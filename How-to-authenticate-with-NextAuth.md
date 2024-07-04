@@ -52,7 +52,7 @@ Advanced options allow you to define your routines to handle controlling what ac
 
 ### Final project structure
 
-```
+```js
 ├── app
 │   ├── actions
 │   │   └── actions.ts
@@ -123,3 +123,28 @@ npm install next-auth
 
 
 # Output
+
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/27c8bfc5-992c-4913-821e-df2ffc9b9ee0)
+
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/aa9efe3a-8c19-456a-aa7a-54b73f45b3d9)
+
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/df91502f-12f6-489a-a787-a6b93736b047)
+
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/e36daac5-1f27-432f-83dc-21c1d912e46e)
+
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/af46a87c-2473-4c39-9282-e98988bfc0fb)
+
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/3c6309d6-5bb9-494c-90a2-88d8d1b68d4f)
+
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/f1cc46ea-4bf4-4686-8aa7-459fbce9d024)
+
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/7f6e80fe-2537-48eb-8216-449619e92bec)
+
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/dea52979-153b-4f6f-912b-b0799180a53e)
+
+
+
+
+
+
+
