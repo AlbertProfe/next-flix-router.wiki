@@ -190,7 +190,7 @@ sequenceDiagram
 `src/app/api/auth/[...nextauth]/route.ts`
 
 > [!NOTE]
-> The purpose of this code is to provide a **secure and customizable authentication system for the Next.js application**, leveraging `MongoDB` for storing user data and `NextAuth.js` for handling the **authentication process**.
+> This function provides a **secure and customizable authentication system for the Next.js application**, leveraging `MongoDB` for storing user data and `NextAuth.js` for handling the **authentication process**.
 
 The function sets up authentication options for a Next.js application using the NextAuth.js library. 
 
