@@ -196,6 +196,27 @@ The code also includes callbacks to modify the JWT token and session object. The
 
 The sign-in page is specified as /auth, and the NEXTAUTH_SECRET environment variable is used as a secret for signing and encrypting tokens. Finally, the NextAuth function is called with the authOptions object to set up the authentication routes and middleware for the application.
 
+## auth/page.tsx
+
+`src/app/auth/page.tsx`
+
+> [!NOTE]
+> The `page.tsx` file is the main authentication page for the Next.js application. It provides a simple and intuitive interface for users to either log in or sign up.
+
+The page uses the `useState` hook to manage the state of the authentication process, including whether the user is logging in or signing up, the email and password inputs, and any error messages. The `useRouter` hook is used to navigate to the `/movies` page once logged in.
+
+The main functionality of the page is handled by the `handleSubmit` function, which is called when the user submits the form. This function uses the `signIn` function from the **next-auth/react library** to authenticate the user with the provided email and password.
+
+The `isLogin` **flag** is passed to the `signIn` function to indicate whether the user is logging in or signing up.
+If the authentication is successful, the user is redirected to the `/movies` page.
+
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/49e056fc-0e3d-4e2b-973f-1eed9ae05af1)
+
+The page also includes a **toggle button** that allows the user to switch between the login and sign-up forms: by updating the `isLogin` state variable.
+
+The use of the `use client` **directive** at the top of the file indicates that this component is a client-side component, which means that it will be rendered on the client-side rather than the server-side. 
+
+
 
 # Output
 
