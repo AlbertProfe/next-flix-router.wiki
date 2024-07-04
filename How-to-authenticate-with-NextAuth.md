@@ -100,6 +100,19 @@ npm install next-auth
 
 ## Create new branch
 
+## Commit Summary
+
+
+In the previous commit, we decided to create a new branch called "auth-next" to develop a new approach for authenticating the application.
+
+The main reasons for this change are:
+
+1. The application previously used a custom authentication method in the **master branch**.
+2. We want to explore a new approach using the **NextAuth library**.
+3. By creating a separate branch, we can work on the new authentication method without affecting the existing functionality in the master branch.
+
+This branching strategy allows for parallel development, where we can experiment with the new authentication approach in the "auth-next" branch without disrupting the main application's functionality in the master branch.
+
 
 ![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/a59c3857-2ddd-4ec1-90a7-537ef43225a8)
 
