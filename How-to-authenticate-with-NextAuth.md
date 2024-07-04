@@ -15,6 +15,9 @@ It is designed from the ground up to support Next.js and Serverless.
 - Supports both JSON Web Tokens and database sessions
 - Designed for Serverless but runs anywhere (AWS Lambda, Docker, Heroku, etc…)
 
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/6463ad69-596c-4a99-85e7-94a5dda5ed8c)
+
+
 Advanced options allow you to define your routines to handle controlling what accounts are allowed to sign in, for encoding and decoding JSON Web Tokens and to set custom cookie security policies and session properties, so you can control who can sign in and how often sessions have to be re-validated.
 
 - [Getting Started](https://next-auth.js.org/getting-started/example)
