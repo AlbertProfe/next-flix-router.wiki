@@ -189,6 +189,9 @@ The main part of the code is the `authOptions` object, which contains the config
 
 The `CredentialsProvider` is configured to handle authentication using email and password credentials. It includes fields for email, password, and a boolean flag to differentiate between login and sign-up. The authorisation function of the CredentialsProvider is defined to verify user credentials and create new users.
 
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/c9bc0147-1e83-436a-a2a6-23d2b91867f1)
+
+
 The code also includes callbacks to modify the JWT token and session object. These callbacks add the user ID to the token and session object, respectively. The session strategy is set to "jwt", which means that session information will be stored in the JWT token instead of a database.
 
 The sign-in page is specified as /auth, and the NEXTAUTH_SECRET environment variable is used as a secret for signing and encrypting tokens. Finally, the NextAuth function is called with the authOptions object to set up the authentication routes and middleware for the application.
