@@ -12,60 +12,13 @@ This documentation covers next-auth@5.0.0-beta and later and all other framework
 
 # Tech stack
 
-```js
-  "dependencies": {
-    "@next-auth/mongodb-adapter": "^1.1.3",
-    "bcrypt": "^5.1.1",
-    "mongodb": "^6.0.0",
-    "next": "14.2.4",
-    "next-auth": "^4.24.7",
-    "react": "^18",
-    "react-dom": "^18"
-  },
-  "devDependencies": {
-    "@types/node": "^20",
-    "@types/react": "^18",
-    "@types/react-dom": "^18",
-    "eslint": "^8",
-    "eslint-config-next": "14.2.4",
-    "postcss": "^8",
-    "tailwindcss": "^3.4.1",
-    "typescript": "^5"
-  }
-```
 
-- We do do not use [bcrypt](https://bcrypt-generator.com/) in this lab, [here](https://github.com/AlbertProfe/cifojava2022-5/wiki/Library11-:-Web-Spring-Boot-Project-Thyemleaf-Security-Password-BCrypt) you may check a lab.
 
 # Project structure
 
-![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/464a13ea-6b84-487b-9a90-8aae4dec0bae)
 
-```js
-├── app
-│   ├── actions
-│   │   └── actions.ts
-│   ├── add-movie
-│   │   └── page.tsx
-│   ├── favicon.ico
-│   ├── globals.css
-│   ├── layout.tsx
-│   ├── movies
-│   │   ├── [id]
-│   │   │   ├── MovieDetail.tsx
-│   │   │   ├── page.tsx
-│   │   │   └── UpdateMovie.tsx
-│   │   ├── MoviesList.tsx
-│   │   └── page.tsx
-│   ├── page.tsx
-│   └── search-movie
-│       ├── MovieSearchResults.tsx
-│       └── page.tsx
-├── lib
-│   └── mongodb.ts
-└── types
-    └── Movie.ts
 
-```
+
 
 ### Final project structure
 
@@ -125,6 +78,8 @@ npm install @auth/mongodb-adapter mongodb
 ```
 
 # `next-auth` branch
+
+
 # Authentication methods
 
 See the table below for a summary of the changes. Below that are diff examples of how to use the new auth() method in various environments and contexts.
