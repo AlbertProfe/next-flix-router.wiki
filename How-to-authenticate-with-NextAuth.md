@@ -21,6 +21,31 @@ It is designed from the ground up to support Next.js and Serverless.
 Advanced options allow you to define your routines to handle controlling what accounts are allowed to sign in, for encoding and decoding JSON Web Tokens and to set custom cookie security policies and session properties, so you can control who can sign in and how often sessions have to be re-validated.
 
 - [Getting Started](https://next-auth.js.org/getting-started/example)
+# Tech stack
+
+```js
+  "dependencies": {
+    "@next-auth/mongodb-adapter": "^1.1.3",
+    "bcrypt": "^5.1.1",
+    "mongodb": "^6.0.0",
+    "next": "14.2.4",
+    "next-auth": "^4.24.7",
+    "react": "^18",
+    "react-dom": "^18"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^18",
+    "@types/react-dom": "^18",
+    "eslint": "^8",
+    "eslint-config-next": "14.2.4",
+    "postcss": "^8",
+    "tailwindcss": "^3.4.1",
+    "typescript": "^5"
+  }
+```
+
+- We do do not use [bcrypt](https://bcrypt-generator.com/) in this lab, [here](https://github.com/AlbertProfe/cifojava2022-5/wiki/Library11-:-Web-Spring-Boot-Project-Thyemleaf-Security-Password-BCrypt) you may check a lab.
 
 # Project structure
 
