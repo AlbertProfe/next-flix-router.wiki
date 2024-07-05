@@ -95,3 +95,12 @@ See the table below for a summary of the changes. Below that are diff examples o
 
 
 ![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/4e5e580f-00ff-4b6e-975c-412619adab99)
+
+
+# Code
+
+
+# Output
+
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/b17beb71-831e-42e1-b7ac-a0174ce8e951)
+
