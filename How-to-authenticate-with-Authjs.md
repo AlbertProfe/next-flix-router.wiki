@@ -1,0 +1,1 @@
+How to authenticate with NextAuth
