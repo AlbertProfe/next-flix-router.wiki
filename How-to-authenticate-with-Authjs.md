@@ -67,7 +67,7 @@ This documentation covers next-auth@5.0.0-beta and later and all other framework
 ## Instal `NextAuth` library
 
 ```js
-npm install next-auth
+npm install next-auth@beta
 ```
 ## Install `mongoDBadapter`
 
@@ -76,6 +76,15 @@ npm install next-auth
 ```js
 npm install @auth/mongodb-adapter mongodb
 ```
+
+## bcrypt
+
+```js
+npm i bcrypt
+npm i --save-dev @types/bcrypt
+
+```
+
 
 # `next-auth` branch
 
