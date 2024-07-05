@@ -120,11 +120,22 @@ Advanced options allow you to define your routines to handle controlling what ac
 
 ```
 
-# Install & `next-auth` branch
+# Install & 
+
+## Instal NextAuth library
 
 ```js
 npm install next-auth
 ```
+## Install mongoDBadapter
+
+- [mongoDB adapter](https://authjs.dev/getting-started/adapters/mongodb)
+
+```js
+npm install @auth/mongodb-adapter mongodb
+```
+
+# `next-auth` branch
 
 ## Create new branch
 
