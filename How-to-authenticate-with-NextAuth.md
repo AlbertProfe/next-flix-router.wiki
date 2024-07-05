@@ -120,14 +120,14 @@ Advanced options allow you to define your routines to handle controlling what ac
 
 ```
 
-# Install & 
+# Install
 
-## Instal NextAuth library
+## Instal `NextAuth` library
 
 ```js
 npm install next-auth
 ```
-## Install mongoDBadapter
+## Install `mongoDBadapter`
 
 - [mongoDB adapter](https://authjs.dev/getting-started/adapters/mongodb)
 
