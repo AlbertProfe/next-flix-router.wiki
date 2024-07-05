@@ -48,6 +48,7 @@ This documentation covers next-auth@5.0.0-beta and later and all other framework
 │   └── search-movie
 │       ├── MovieSearchResults.tsx
 │       └── page.tsx
+├── auth.ts
 ├── components
 │   ├── AuthButton.tsx
 │   ├── ClientWrapper.tsx
@@ -59,7 +60,6 @@ This documentation covers next-auth@5.0.0-beta and later and all other framework
 └── types
     ├── Movie.ts
     └── User.ts
-
 ```
 
 # Install
@@ -91,7 +91,7 @@ npm i --save-dev @types/bcrypt
 
 # Authentication methods
 
-See the table below for a summary of the changes. Below that are diff examples of how to use the new auth() method in various environments and contexts.
+See the table below for a summary of the changes. Below are diff examples of how to use the new auth() method in various environments and contexts.
 
 
 ![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/4e5e580f-00ff-4b6e-975c-412619adab99)
