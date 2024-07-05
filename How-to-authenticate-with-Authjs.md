@@ -105,3 +105,4 @@ See the table below for a summary of the changes. Below are diff examples of how
 
 ![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/b17beb71-831e-42e1-b7ac-a0174ce8e951)
 
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/74da9c4f-cb5a-47de-baaa-e028e7f13fa5)
