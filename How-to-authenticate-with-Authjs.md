@@ -88,6 +88,7 @@ npm i --save-dev @types/bcrypt
 
 # `next-auth` branch
 
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/639aa942-6a9a-48fa-8085-f5426013d6d8)
 
 # Authentication methods
 
