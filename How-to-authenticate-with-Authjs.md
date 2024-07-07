@@ -109,7 +109,8 @@ See the table below for a summary of the changes. Below are diff examples of how
 
 **An error occurred during the authentication**
 
-typical error when migration from v4 to v5
+typical error when migration from v4 to v5, first commit of `authjs` using template modules/components from [0e0057c](https://github.com/AlbertProfe/next-flix-router/tree/0e0057c53eaba02fd2eb5268634a705cc4a58b41)
 
 ![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/e3ce787b-6469-43d3-a13f-40e59cf23a0f)
+
 
