@@ -17,6 +17,7 @@ This documentation covers next-auth@5.0.0-beta and later and all other framework
 ##  Tech stack
 
 - `authjs` v5
+- mongoDB adapter `authjs`
 
 ## Project structure
 
