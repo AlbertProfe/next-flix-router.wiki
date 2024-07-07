@@ -1,7 +1,5 @@
 # Authjs v5 MoviesDB MFlix App
 
-
-
 ## What is Auth.js?
 
 Auth.js is a runtime agnostic library based on standard Web APIs that integrates deeply with multiple modern JavaScript frameworks to provide an authentication experience that’s simple to get started with, easy to extend, and always private and secure!
@@ -139,7 +137,7 @@ First, the initial commit to start the `authjs` authentication with a new branch
 
 # authjs v5
 
-## Compariing v4 and v5
+## Comparing v4 and v5
 
 Transitioning from v4 to v5 of `authjs` is crucial, the primary advantage of `authjs` v5 are:
 
