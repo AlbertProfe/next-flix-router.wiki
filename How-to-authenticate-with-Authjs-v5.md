@@ -11,12 +11,14 @@ This documentation covers next-auth@5.0.0-beta and later and all other framework
 - [Getting Started](https://authjs.dev/)
 - [Getting Started Authjs Nextjs](https://authjs.dev/getting-started/installation?framework=next.js)
 
-# Tech stack
+
+# Project 
+
+##  Tech stack
 
 - `authjs` v5
 
-
-# Project structure
+## Project structure
 
 ### Initial state, from v4
 
