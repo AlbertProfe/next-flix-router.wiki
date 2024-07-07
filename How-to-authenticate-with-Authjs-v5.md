@@ -174,6 +174,7 @@ Below are different examples of how to use the new auth() method in various envi
 > [!IMPORTANT]
 > After the first commit of `authjs` using template modules/components from [0e0057c](https://github.com/AlbertProfe/next-flix-router/tree/0e0057c53eaba02fd2eb5268634a705cc4a58b41) we leave behind v4 and go ahead v5, commit [5a04c9](https://github.com/AlbertProfe/next-flix-router/tree/5a04c98f9e4b37df77edc55ddbdaaf06be32314b).
 
+`src/app/auth/auth.ts`
 
 ```js
 import NextAuth, { User, NextAuthConfig } from "next-auth";
@@ -248,14 +249,18 @@ export async function signOut() {
 
 ## MongoDB adapter
 
-![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/ed5a29ee-2fc5-4bc2-bb71-f89d357306bd)
 
 - [authjs MongoDB adpater](https://authjs.dev/getting-started/adapters/mongodb)
+
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/ed5a29ee-2fc5-4bc2-bb71-f89d357306bd)
+
 - [src/app/auth/auth.ts](https://github.com/AlbertProfe/next-flix-router/blob/54dc81ab18965c3a1942477f8f1d210d2573c2c5/src/app/auth/auth.ts)
 - [src/app/auth/helpers.ts](https://github.com/AlbertProfe/next-flix-router/blob/54dc81ab18965c3a1942477f8f1d210d2573c2c5/src/app/auth/helpers.ts)
 - [src/app/auth/page.tsx](https://github.com/AlbertProfe/next-flix-router/blob/54dc81ab18965c3a1942477f8f1d210d2573c2c5/src/app/auth/page.tsx)
 
 Sign in **Provider credentials** `authjs` with mongoDB adapter.
+
+`src/app/auth/auth.ts`
 
 ```js
 import NextAuth, { User, NextAuthConfig } from "next-auth";
