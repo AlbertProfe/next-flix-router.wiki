@@ -18,7 +18,7 @@ This documentation covers next-auth@5.0.0-beta and later and all other framework
 
 # Project structure
 
-### Final project structure
+### Initial state
 
 ```js
 ├── app
@@ -58,6 +58,52 @@ This documentation covers next-auth@5.0.0-beta and later and all other framework
 └── types
     ├── Movie.ts
     └── User.ts
+
+```
+
+
+
+### Final state
+```js
+
+
+├── app
+│   ├── actions
+│   │   └── actions.ts
+│   ├── add-movie
+│   │   └── page.tsx
+│   ├── api
+│   │   └── auth
+│   │       └── [...nextauth]
+│   │           └── route.ts
+│   ├── auth
+│   │   ├── auth.ts
+│   │   ├── helpers.ts
+│   │   └── page.tsx
+│   ├── favicon.ico
+│   ├── globals.css
+│   ├── layout.tsx
+│   ├── movies
+│   │   ├── [id]
+│   │   │   ├── MovieDetail.tsx
+│   │   │   ├── page.tsx
+│   │   │   └── UpdateMovie.tsx
+│   │   ├── MoviesList.tsx
+│   │   └── page.tsx
+│   ├── page.tsx
+│   └── search-movie
+│       ├── MovieSearchResults.tsx
+│       └── page.tsx
+├── components
+│   ├── AuthButton.tsx
+│   ├── ClientWrapper.tsx
+│   ├── LogoutButton.tsx
+│   └── SidebarToggle.tsx
+├── lib
+│   └── mongodb.ts
+└── types
+    └── Movie.ts
+
 ```
 
 # Install
