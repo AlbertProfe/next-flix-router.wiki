@@ -242,6 +242,8 @@ export async function signOut() {
 
 - [authjs MongoDB adpater](https://authjs.dev/getting-started/adapters/mongodb)
 
+Sign in **Provider credentials** `authjs` with mongoDB adapter.
+
 ```js
 import NextAuth, { User, NextAuthConfig } from "next-auth";
 import Credentials from "next-auth/providers/credentials";
@@ -287,6 +289,14 @@ const authOptions: NextAuthConfig = {
 
 export const { handlers, auth, signIn, signOut } = NextAuth(authOptions);
 ```
+
+The signOut is not done yet, we are using the `/api`:
+
+`http://localhost:3000/api/auth/signout`
+
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/a6c897fa-81db-41ac-b41a-922f69a19aa1)
+
+
 
 # Output
 
