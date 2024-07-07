@@ -276,6 +276,6 @@ typical error when migration from v4 to v5, first commit of `authjs` using templ
 
 **console server**
 
-![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/e003c4c0-2eed-4b1a-8a2b-35f6cc9be42b)
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/89fbc6ec-b538-45b8-ad30-5050800f13a4)
 
 
