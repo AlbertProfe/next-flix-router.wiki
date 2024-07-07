@@ -13,7 +13,7 @@ This documentation covers next-auth@5.0.0-beta and later and all other framework
 
 # Tech stack
 
-- `authjs` v4
+- `authjs` v5
 
 
 # Project structure
