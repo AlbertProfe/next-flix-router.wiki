@@ -2,7 +2,7 @@
 
 ![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/6eb81d5c-4095-469b-ba5e-93f8fac5486e)
 
-##What is Auth.js?
+## What is Auth.js?
 
 Auth.js is a runtime agnostic library based on standard Web APIs that integrates deeply with multiple modern JavaScript frameworks to provide an authentication experience that’s simple to get started with, easy to extend, and always private and secure!
 
@@ -66,7 +66,6 @@ This documentation covers next-auth@5.0.0-beta and later and all other framework
 ### Final state, v5
 
 ```js
-
 
 ├── app
 │   ├── actions
@@ -133,13 +132,13 @@ npm i --save-dev @types/bcrypt
 
 # `next-auth` branch
 
-First commit to start the `authjs` authentication with a new branch `authjs`:
+First, the initial commit to start the `authjs` authentication with a new branch `authjs`:
 
 ![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/639aa942-6a9a-48fa-8085-f5426013d6d8)
 
 # Authentication methods
 
-See the table below for a summary of the changes. Below are diff examples of how to use the new auth() method in various environments and contexts.
+Below are different examples of how to use the new auth() method in various environments and contexts.
 
 
 ![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/4e5e580f-00ff-4b6e-975c-412619adab99)
@@ -147,16 +146,26 @@ See the table below for a summary of the changes. Below are diff examples of how
 
 # Code
 
+## Fake database & users
+
 > [!IMPORTANT]
 > After the first commit of `authjs` using template modules/components from [0e0057c](https://github.com/AlbertProfe/next-flix-router/tree/0e0057c53eaba02fd2eb5268634a705cc4a58b41) we leave behind v4 and go ahead v5, commit [5a04c9](https://github.com/AlbertProfe/next-flix-router/tree/5a04c98f9e4b37df77edc55ddbdaaf06be32314b).
 
-Transitioning from v4 to v5 of `authjs` is crucial for several reasons, particularly when considering the code and context provided. One primary advantage of `authjs` v5 is its improved and streamlined API, which simplifies the authentication process and reduces boilerplate code. This version offers better modularity, making it easier to configure and maintain authentication providers. The provided code demonstrates these enhancements by showing a clear and concise setup for credential-based authentication.
+Transitioning from v4 to v5 of `authjs` is crucial, the primary advantage of `authjs` v5 are:
 
-In this example, the `NextAuthConfig` object is used to define the authentication providers, specifically a `Credentials` provider. This provider allows users to authenticate using their email and password. The code snippet includes a mock database of users, which serves to illustrate how the authentication flow works. By comparing the credentials input by the user with those in the mock database, the code determines if the user is authorized.
+- Its **improved and streamlined API**, which simplifies the authentication process and **reduces boilerplate code**.
+- This version offers better modularity, **making configuring and maintaining authentication providers easier.**
+- The modular design of v5 allows for **easier integration with various authentication strategies**, providing flexibility for future enhancements.
+    1. **OAuth providers** like Google and Facebook for social logins.
+    2. **Enterprise solutions** like LDAP for corporate environments.
+    3. **Multi-factor authentication** for enhanced security.
+    4. **Magic link authentication** for passwordless login via email.
+    5. **Custom authentication providers** tailored to specific needs, such as biometric authentication or integration with proprietary user databases.
 
-Using `authjs` v5 also brings better security and performance improvements. The `secret` property, for instance, enhances security by ensuring that session tokens are securely signed. Additionally, the modular design of v5 allows for easier integration with various authentication strategies, providing flexibility for future enhancements.
 
-Overall, upgrading to `authjs` v5 is important for maintaining up-to-date security standards, benefiting from improved performance, and enjoying a more maintainable and scalable authentication system. The provided code is a testament to how these improvements translate into a more straightforward and effective implementation.
+The `NextAuthConfig` object defines the authentication providers, specifically a `Credentials` provider. This provider allows users to authenticate using their `email` and `password`.
+
+> The code snippet includes a mock database of users, which illustrates how the **authentication flow works**. By comparing the credentials input by the user with those in the mock database, the code determines if the user is authorized.
 
 ```js
 import NextAuth, { User, NextAuthConfig } from "next-auth";
@@ -221,7 +230,7 @@ typical error when migration from v4 to v5, first commit of `authjs` using templ
 
 ![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/e3ce787b-6469-43d3-a13f-40e59cf23a0f)
 
-## v5
+## v5 fake database & users
 
 ![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/4fdde9ee-c6e6-4324-88cc-5e84f516bc1e)
 
