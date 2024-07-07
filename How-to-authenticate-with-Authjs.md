@@ -18,7 +18,7 @@ This documentation covers next-auth@5.0.0-beta and later and all other framework
 
 # Project structure
 
-### Initial state
+### Initial state, from v4
 
 ```js
 ├── app
@@ -63,7 +63,7 @@ This documentation covers next-auth@5.0.0-beta and later and all other framework
 
 
 
-### Final state
+### Middle state, v5
 ```js
 
 
