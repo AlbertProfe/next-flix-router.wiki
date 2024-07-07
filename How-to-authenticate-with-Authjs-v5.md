@@ -345,6 +345,8 @@ typical error when migration from v4 to v5, first commit of `authjs` using templ
 
 ![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/eb1639ea-da36-457e-accc-afedb3b5d12f)
 
+sign in ok but not reload layout yet
+
 ![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/852fa804-e4e2-4c67-a8d0-abae529aea97)
 
 **console server**
