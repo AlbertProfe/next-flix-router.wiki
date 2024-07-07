@@ -3,6 +3,7 @@
 ![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/6eb81d5c-4095-469b-ba5e-93f8fac5486e)
 
 ##What is Auth.js?
+
 Auth.js is a runtime agnostic library based on standard Web APIs that integrates deeply with multiple modern JavaScript frameworks to provide an authentication experience that’s simple to get started with, easy to extend, and always private and secure!
 
 This documentation covers next-auth@5.0.0-beta and later and all other frameworks under the @auth/* namespace. Documentation for next-auth@4.x.y can still be found at [next-auth.js.org](https://next-auth.js.org/).
@@ -12,13 +13,10 @@ This documentation covers next-auth@5.0.0-beta and later and all other framework
 
 # Tech stack
 
+- `authjs` v4
 
 
 # Project structure
-
-
-
-
 
 ### Final project structure
 
@@ -103,6 +101,8 @@ See the table below for a summary of the changes. Below are diff examples of how
 
 # Output
 
+## migration from V4 to v5
+
 ![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/b17beb71-831e-42e1-b7ac-a0174ce8e951)
 
 ![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/74da9c4f-cb5a-47de-baaa-e028e7f13fa5)
@@ -112,5 +112,15 @@ See the table below for a summary of the changes. Below are diff examples of how
 typical error when migration from v4 to v5, first commit of `authjs` using template modules/components from [0e0057c](https://github.com/AlbertProfe/next-flix-router/tree/0e0057c53eaba02fd2eb5268634a705cc4a58b41)
 
 ![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/e3ce787b-6469-43d3-a13f-40e59cf23a0f)
+
+## v5
+
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/4fdde9ee-c6e6-4324-88cc-5e84f516bc1e)
+
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/f51da4d8-5038-484f-99d3-62c59a915e7b)
+
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/4f6d8462-23e1-4a95-b4b7-a9dcd39a4f0a)
+
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/8abb1604-3631-4aba-8219-ca89cf01e63b)
 
 
