@@ -60,9 +60,6 @@ This documentation covers next-auth@5.0.0-beta and later and all other framework
     └── User.ts
 
 ```
-
-
-
 ### Final state, v5
 
 ```js
@@ -108,12 +105,12 @@ This documentation covers next-auth@5.0.0-beta and later and all other framework
 
 # Install
 
-## Instal `NextAuth` library
+**Instal `NextAuth` library**
 
 ```js
 npm install next-auth@beta
 ```
-## Install `mongoDBadapter`
+**Install `mongoDBadapter`**
 
 - [mongoDB adapter](https://authjs.dev/getting-started/adapters/mongodb)
 
@@ -121,7 +118,7 @@ npm install next-auth@beta
 npm install @auth/mongodb-adapter mongodb
 ```
 
-## bcrypt
+*bcrypt**
 
 ```js
 npm i bcrypt
