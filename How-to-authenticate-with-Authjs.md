@@ -146,6 +146,65 @@ See the table below for a summary of the changes. Below are diff examples of how
 
 # Code
 
+> [!IMPORTANT]
+> After the first commit of `authjs` using template modules/components from [0e0057c](https://github.com/AlbertProfe/next-flix-router/tree/0e0057c53eaba02fd2eb5268634a705cc4a58b41) we leave behind v4 and go ahead v5, commit [5a04c9](https://github.com/AlbertProfe/next-flix-router/tree/5a04c98f9e4b37df77edc55ddbdaaf06be32314b).
+
+Transitioning from v4 to v5 of `authjs` is crucial for several reasons, particularly when considering the code and context provided. One primary advantage of `authjs` v5 is its improved and streamlined API, which simplifies the authentication process and reduces boilerplate code. This version offers better modularity, making it easier to configure and maintain authentication providers. The provided code demonstrates these enhancements by showing a clear and concise setup for credential-based authentication.
+
+In this example, the `NextAuthConfig` object is used to define the authentication providers, specifically a `Credentials` provider. This provider allows users to authenticate using their email and password. The code snippet includes a mock database of users, which serves to illustrate how the authentication flow works. By comparing the credentials input by the user with those in the mock database, the code determines if the user is authorized.
+
+Using `authjs` v5 also brings better security and performance improvements. The `secret` property, for instance, enhances security by ensuring that session tokens are securely signed. Additionally, the modular design of v5 allows for easier integration with various authentication strategies, providing flexibility for future enhancements.
+
+Overall, upgrading to `authjs` v5 is important for maintaining up-to-date security standards, benefiting from improved performance, and enjoying a more maintainable and scalable authentication system. The provided code is a testament to how these improvements translate into a more straightforward and effective implementation.
+
+```js
+import NextAuth, { User, NextAuthConfig } from "next-auth";
+import Credentials from "next-auth/providers/credentials";
+
+export const BASE_PATH = "/api/auth";
+
+const authOptions: NextAuthConfig = {
+  providers: [
+    Credentials({
+      name: "Credentials",
+      credentials: {
+        email: { label: "email", type: "email", placeholder: "jsmith@gmail.com" },
+        password: { label: "Password", type: "password" },
+      },
+      async authorize(credentials): Promise<User | null> {
+        const users = [
+          {
+            id: "001",
+            userName: "albertprofe",
+            name: "Albert",
+            password: "1234",
+            email: "albertprofe@gmail.com",
+          },
+          {
+            id: "002",
+            userName: "jaime",
+            name: "Jaime",
+            password: "1234",
+            email: "jaime@gmail.com",
+          },
+        ];
+        const user = users.find(
+          (user) =>
+            user.email === credentials.email &&
+            user.password === credentials.password
+        );
+        return user
+          ? { id: user.id, name: user.name, email: user.email }
+          : null;
+      },
+    }),
+  ],
+  basePath: BASE_PATH,
+  secret: process.env.NEXTAUTH_SECRET,
+};
+
+export const { handlers, auth, signIn, signOut } = NextAuth(authOptions);
+```
 
 # Output
 
