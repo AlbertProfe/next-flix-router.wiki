@@ -63,7 +63,8 @@ This documentation covers next-auth@5.0.0-beta and later and all other framework
 
 
 
-### Middle state, v5
+### Final state, v5
+
 ```js
 
 
