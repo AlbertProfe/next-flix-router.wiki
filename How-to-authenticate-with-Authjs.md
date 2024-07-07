@@ -216,6 +216,13 @@ const authOptions: NextAuthConfig = {
 export const { handlers, auth, signIn, signOut } = NextAuth(authOptions);
 ```
 
+We always may check it `authjs` is working properly acceding directly to the `/api` path:
+
+`http://localhost:3000/api/auth/signin`
+
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/f4a0e8cd-9de5-4726-b61c-1ca4846998dd)
+
+
 # Output
 
 ## migration from V4 to v5
