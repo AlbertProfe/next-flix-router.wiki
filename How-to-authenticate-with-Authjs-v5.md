@@ -216,11 +216,32 @@ const authOptions: NextAuthConfig = {
 export const { handlers, auth, signIn, signOut } = NextAuth(authOptions);
 ```
 
-We always may check it `authjs` is working properly acceding directly to the `/api` path:
+We always may check if `authjs` is working properly acceding directly to the `/api` path:
 
 `http://localhost:3000/api/auth/signin`
 
 ![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/f4a0e8cd-9de5-4726-b61c-1ca4846998dd)
+
+
+`/scr/app/auth/helpers.ts`
+
+```js
+"use server";
+import { signIn as naSignIn, signOut as naSignOut } from "./auth";
+
+export async function signIn() {
+  await naSignIn();
+}
+
+export async function signOut() {
+  await naSignOut();
+}
+```
+
+## MongoDB adapter
+
+- [authjs MongoDB adpater](https://authjs.dev/getting-started/adapters/mongodb)
+
 
 
 # Output
@@ -246,5 +267,15 @@ typical error when migration from v4 to v5, first commit of `authjs` using templ
 ![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/4f6d8462-23e1-4a95-b4b7-a9dcd39a4f0a)
 
 ![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/8abb1604-3631-4aba-8219-ca89cf01e63b)
+
+## v5 mongoDB adapter SignIn
+
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/eb1639ea-da36-457e-accc-afedb3b5d12f)
+
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/852fa804-e4e2-4c67-a8d0-abae529aea97)
+
+**console server**
+
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/e003c4c0-2eed-4b1a-8a2b-35f6cc9be42b)
 
 
