@@ -130,7 +130,7 @@ npm i --save-dev @types/bcrypt
 ```
 
 
-# `next-auth` branch
+# `authjs` branch
 
 First, the initial commit to start the `authjs` authentication with a new branch `authjs`:
 
