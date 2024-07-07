@@ -103,7 +103,7 @@ This documentation covers next-auth@5.0.0-beta and later and all other framework
 
 ```
 
-# Install
+# Install & new branch
 
 **Instal `NextAuth` library**
 
@@ -127,7 +127,7 @@ npm i --save-dev @types/bcrypt
 ```
 
 
-# `authjs` branch
+### `authjs` branch
 
 First, the initial commit to start the `authjs` authentication with a new branch `authjs`:
 
