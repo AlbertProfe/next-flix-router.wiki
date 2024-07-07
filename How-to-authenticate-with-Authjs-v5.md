@@ -248,7 +248,12 @@ export async function signOut() {
 
 ## MongoDB adapter
 
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/ed5a29ee-2fc5-4bc2-bb71-f89d357306bd)
+
 - [authjs MongoDB adpater](https://authjs.dev/getting-started/adapters/mongodb)
+- [src/app/auth/auth.ts](https://github.com/AlbertProfe/next-flix-router/blob/54dc81ab18965c3a1942477f8f1d210d2573c2c5/src/app/auth/auth.ts)
+- [src/app/auth/helpers.ts](https://github.com/AlbertProfe/next-flix-router/blob/54dc81ab18965c3a1942477f8f1d210d2573c2c5/src/app/auth/helpers.ts)
+- [src/app/auth/page.tsx](https://github.com/AlbertProfe/next-flix-router/blob/54dc81ab18965c3a1942477f8f1d210d2573c2c5/src/app/auth/page.tsx)
 
 Sign in **Provider credentials** `authjs` with mongoDB adapter.
 
