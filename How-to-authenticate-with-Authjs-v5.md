@@ -168,6 +168,9 @@ Below are different examples of how to use the new auth() method in various envi
 
 ## Fake database & users
 
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/ed5a29ee-2fc5-4bc2-bb71-f89d357306bd)
+
+
 > [!IMPORTANT]
 > After the first commit of `authjs` using template modules/components from [0e0057c](https://github.com/AlbertProfe/next-flix-router/tree/0e0057c53eaba02fd2eb5268634a705cc4a58b41) we leave behind v4 and go ahead v5, commit [5a04c9](https://github.com/AlbertProfe/next-flix-router/tree/5a04c98f9e4b37df77edc55ddbdaaf06be32314b).
 
