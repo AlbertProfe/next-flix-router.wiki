@@ -136,20 +136,9 @@ First, the initial commit to start the `authjs` authentication with a new branch
 
 ![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/639aa942-6a9a-48fa-8085-f5426013d6d8)
 
-# Authentication methods
+# authjs v5
 
-Below are different examples of how to use the new auth() method in various environments and contexts.
-
-
-![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/4e5e580f-00ff-4b6e-975c-412619adab99)
-
-
-# Code
-
-## Fake database & users
-
-> [!IMPORTANT]
-> After the first commit of `authjs` using template modules/components from [0e0057c](https://github.com/AlbertProfe/next-flix-router/tree/0e0057c53eaba02fd2eb5268634a705cc4a58b41) we leave behind v4 and go ahead v5, commit [5a04c9](https://github.com/AlbertProfe/next-flix-router/tree/5a04c98f9e4b37df77edc55ddbdaaf06be32314b).
+## Compariing v4 and v5
 
 Transitioning from v4 to v5 of `authjs` is crucial, the primary advantage of `authjs` v5 are:
 
@@ -166,6 +155,22 @@ Transitioning from v4 to v5 of `authjs` is crucial, the primary advantage of `au
 The `NextAuthConfig` object defines the authentication providers, specifically a `Credentials` provider. This provider allows users to authenticate using their `email` and `password`.
 
 > The code snippet includes a mock database of users, which illustrates how the **authentication flow works**. By comparing the credentials input by the user with those in the mock database, the code determines if the user is authorized.
+
+## Authentication methods
+
+Below are different examples of how to use the new auth() method in various environments and contexts.
+
+
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/4e5e580f-00ff-4b6e-975c-412619adab99)
+
+
+# Code
+
+## Fake database & users
+
+> [!IMPORTANT]
+> After the first commit of `authjs` using template modules/components from [0e0057c](https://github.com/AlbertProfe/next-flix-router/tree/0e0057c53eaba02fd2eb5268634a705cc4a58b41) we leave behind v4 and go ahead v5, commit [5a04c9](https://github.com/AlbertProfe/next-flix-router/tree/5a04c98f9e4b37df77edc55ddbdaaf06be32314b).
+
 
 ```js
 import NextAuth, { User, NextAuthConfig } from "next-auth";
