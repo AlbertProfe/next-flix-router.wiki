@@ -249,8 +249,16 @@ export async function signOut() {
 
 ## MongoDB adapter
 
+The `MongoDB adapter` relies on `MongoDB`'s [Change Streams](https://docs.mongodb.com/manual/changeStreams/) (and thus requires a replica set or a sharded cluster).
+
+Every packet that is sent to multiple clients (e.g. io.to("room1").emit() or `socket.broadcast.emit()`) is:
+
+- **sent to all matching clients** connected to the current server
+- **inserted** in a `MongoDB` capped collection, and received by the other Socket.IO servers of the cluster
+
 
 - [authjs MongoDB adpater](https://authjs.dev/getting-started/adapters/mongodb)
+- [MongoDB adapter](https://socket.io/docs/v4/mongo-adapter/)
 
 ![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/ed5a29ee-2fc5-4bc2-bb71-f89d357306bd)
 
