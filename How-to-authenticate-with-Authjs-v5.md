@@ -251,7 +251,7 @@ export async function signOut() {
 
 The `MongoDB adapter` relies on `MongoDB`'s [Change Streams](https://docs.mongodb.com/manual/changeStreams/) (and thus requires a replica set or a sharded cluster).
 
-Every packet that is sent to multiple clients (e.g. io.to("room1").emit() or `socket.broadcast.emit()`) is:
+Every packet that is sent to multiple clients (e.g. io.to(`"room1").emit()` or `socket.broadcast.emit()`) is:
 
 - **sent to all matching clients** connected to the current server
 - **inserted** in a `MongoDB` capped collection, and received by the other Socket.IO servers of the cluster
