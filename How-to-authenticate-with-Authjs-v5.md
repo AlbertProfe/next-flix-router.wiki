@@ -140,7 +140,7 @@ First, the initial commit to start the `authjs` authentication with a new branch
 
 ## Comparing v4 and v5
 
-Transitioning from v4 to v5 of `authjs` is crucial, the primary advantage of `authjs` v5 are:
+Transitioning from v4 to v5 of `authjs` is recommended, the primary advantage of `authjs` v5 are:
 
 - Its **improved and streamlined API**, which simplifies the authentication process and **reduces boilerplate code**.
 - This version offers better modularity, **making configuring and maintaining authentication providers easier.**
