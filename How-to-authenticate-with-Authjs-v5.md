@@ -361,4 +361,12 @@ sign in ok but not reload layout yet
 
 ![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/89fbc6ec-b538-45b8-ad30-5050800f13a4)
 
+## signIn and singOut
+
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/a7aae8ea-241a-440e-9763-6f6dac1401ef)
+
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/127457d2-7438-40b9-8a8c-37e1f3604fc0)
+
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/b4e64c76-713e-4889-a63a-739c4a3dacd3)
+
 
