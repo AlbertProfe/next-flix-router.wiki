@@ -323,7 +323,12 @@ The signOut is not done yet, we are using the `/api`:
 
 ![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/a6c897fa-81db-41ac-b41a-922f69a19aa1)
 
+## signIn and singOut
 
+- [src/app/api/auth/[...nextauth]/route.ts](https://github.com/AlbertProfe/next-flix-router/blob/9d0a7479c03330f2211179b7ae0a1f2c2331e741/src/app/api/auth/%5B...nextauth%5D/route.ts)
+- [src/app/auth/auth.ts](https://github.com/AlbertProfe/next-flix-router/tree/9d0a7479c03330f2211179b7ae0a1f2c2331e741/src/app/auth)
+- [src/app/auth/helpers.ts](https://github.com/AlbertProfe/next-flix-router/blob/9d0a7479c03330f2211179b7ae0a1f2c2331e741/src/app/auth/helpers.ts)
+- [src/app/auth/page.tsx](https://github.com/AlbertProfe/next-flix-router/blob/9d0a7479c03330f2211179b7ae0a1f2c2331e741/src/app/auth/page.tsx)
 
 # Output
 
@@ -365,8 +370,7 @@ sign in ok but not reload layout yet
 
 ![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/a7aae8ea-241a-440e-9763-6f6dac1401ef)
 
-![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/127457d2-7438-40b9-8a8c-37e1f3604fc0)
-
 ![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/b4e64c76-713e-4889-a63a-739c4a3dacd3)
 
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/b96291c9-7bb2-49a0-a806-8e7f85039b60)
 
