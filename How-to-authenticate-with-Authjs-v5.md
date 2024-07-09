@@ -330,6 +330,12 @@ The signOut is not done yet, we are using the `/api`:
 - [src/app/auth/helpers.ts](https://github.com/AlbertProfe/next-flix-router/blob/9d0a7479c03330f2211179b7ae0a1f2c2331e741/src/app/auth/helpers.ts)
 - [src/app/auth/page.tsx](https://github.com/AlbertProfe/next-flix-router/blob/9d0a7479c03330f2211179b7ae0a1f2c2331e741/src/app/auth/page.tsx)
 
+## Middleware
+
+Private/protected and public/home-auth routes 
+
+<mark> to-do </mark>
+
 # Output
 
 ## migration from V4 to v5
