@@ -1,6 +1,6 @@
 # JWT or Session
 
-Authentication is a critical aspect of modern web applications, ensuring that users can securely log in and access personalized content. In a Next.js application, you can implement authentication using various methods, with two of the most common being session-based and JWT (JSON Web Token) based authentication.
+Authentication is a critical aspect of modern web applications, ensuring that users can securely log in and access personalized content. In a Next.js application, you can implement authentication using various methods, with two of the most common being **session-based** and **JWT (JSON Web Token)** based authentication.
 
 
 ## Session-Based Authentication
@@ -31,6 +31,7 @@ Here’s how it works:
 - For every subsequent request, the browser sends the cookie with the JWT
 - The server verifies the JWT using the secret private key and extracts the user info.
 
+- [What’s the difference between Session-based authentication and JWTs?](https://x.com/progressivecod2/status/1810563537133322502?s=67&t=xbjPqD-fcUFZjmL-Bgbf2Q)
 
 # Session strategies authjs v5
 
