@@ -1,5 +1,8 @@
 # Overview
 
+![image](https://github.com/AlbertProfe/next-flix-router/assets/20115148/2a55e0d9-2686-4476-a61c-28c7f2ab87e4)
+
+
 ## Project
 
 The project involves creating a NextJS application (version 14.x or higher) that connects to a MongoDB database and implements both client-side and server-side rendering. It includes CRUD operations, detailed views, and search functionalities using a sample Mflix dataset.
