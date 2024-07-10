@@ -38,6 +38,7 @@ The project involves creating a NextJS application (version 14.x or higher) that
 2. **CRUD Operations**: Implement add, edit, delete, and search features for movies.
 3. **Data Fetching**: Utilize server actions and mutations for efficient data handling.
 4. **Mockups**: Create pages for home, movies list, add movie, and movie details.
+5. **Authentication**: implement several variants to evaluate pros and cons.
 
 
 
