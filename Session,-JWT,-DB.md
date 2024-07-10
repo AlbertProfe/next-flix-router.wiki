@@ -34,6 +34,8 @@ Here’s how it works:
 
 # Session strategies authjs v5
 
+- [Session strategies](https://authjs.dev/concepts/session-strategies)
+
 When a user visits your application, you want them to not have to log in every single time. After logging in once, your application should save some data about the user and allow them to pick up where they left off the next time they visit. This is called a session. Auth.js supports 2 main session strategies, the JWT-based session and Database session.
 
 You can configure the session strategy using the [session.strategy](https://authjs.dev/reference/core#strategy) option in the main Auth.js config file.
