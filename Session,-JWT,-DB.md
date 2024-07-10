@@ -1,5 +1,8 @@
 # JWT or Session
 
+Authentication is a critical aspect of modern web applications, ensuring that users can securely log in and access personalized content. In a Next.js application, you can implement authentication using various methods, with two of the most common being session-based and JWT (JSON Web Token) based authentication.
+
+
 ## Session-Based Authentication
 
 ![GSBpJv-a4AA3yea](https://github.com/AlbertProfe/next-flix-router/assets/20115148/b3a5c810-caed-458f-9c3e-76f0f2765acd)
