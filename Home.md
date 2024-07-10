@@ -55,5 +55,4 @@ The project involves creating a NextJS application (version 14.x or higher) that
 - **NextJS Documentation**: For detailed guidance on features and setup.
 - **MongoDB Integration**: Code in `mongodb.ts` for communication with MongoDB.
 - **App Router**: Emphasis on advanced routing capabilities for complex scenarios.
-
-.
+- **Next Auth**: For the app authentication.
