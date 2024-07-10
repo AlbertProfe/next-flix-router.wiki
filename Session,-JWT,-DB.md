@@ -31,6 +31,7 @@ Here’s how it works:
 - For every subsequent request, the browser sends the cookie with the JWT
 - The server verifies the JWT using the secret private key and extracts the user info.
 
+
 - [What’s the difference between Session-based authentication and JWTs?](https://x.com/progressivecod2/status/1810563537133322502?s=67&t=xbjPqD-fcUFZjmL-Bgbf2Q)
 
 # Session strategies authjs v5
