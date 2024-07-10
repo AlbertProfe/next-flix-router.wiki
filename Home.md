@@ -24,7 +24,7 @@ The project involves creating a NextJS application (version 14.x or higher) that
 
 **Architecture**
 
-- **App Directory**: Contains new Next.js features like server actions and dynamic routing. **Key Files**:
+- **App Directory**: Contains new Next.js features like server actions and dynamic routing. Key Files:
     - `layout.js`: Defines the layout.
     - `page.js`: Home page component.
     - `error.js`, `loading.js`: For error handling and loading states.
